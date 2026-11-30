@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { parse } from 'smol-toml';
 import type { I18nConfig } from '@/types/i18n';
+import { parseMarkdownDocument } from './markdown';
 
 export interface SiteConfig {
   site: {
@@ -31,6 +32,7 @@ export interface SiteConfig {
   };
   navigation: Array<{
     title: string;
+    emoji?: string;
     type: 'section' | 'page' | 'link';
     target: string;
     href: string;
@@ -47,7 +49,7 @@ function normalizeLocale(locale: string): string {
 function readConfigFromPath(configPath: string): Partial<SiteConfig> | null {
   try {
     const fileContent = fs.readFileSync(configPath, 'utf-8');
-    return parse(fileContent) as unknown as Partial<SiteConfig>;
+    return (configPath.endsWith('.md') ? parseMarkdownDocument(fileContent).data : parse(fileContent)) as unknown as Partial<SiteConfig>;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
       return null;
@@ -75,17 +77,18 @@ function mergeConfig(base: SiteConfig, localized?: Partial<SiteConfig> | null): 
     },
     features: base.features,
     navigation: localized.navigation || base.navigation,
-    // i18n is always sourced from default content/config.toml
+    // i18n is always sourced from the default site configuration.
     i18n: base.i18n,
   };
 }
 
 function getDefaultConfig(): SiteConfig {
-  const defaultPath = path.join(process.cwd(), DEFAULT_CONTENT_DIR, 'config.toml');
-  const parsed = readConfigFromPath(defaultPath);
+  const directory = path.join(process.cwd(), DEFAULT_CONTENT_DIR);
+  const parsed = readConfigFromPath(path.join(directory, 'config.md'))
+    || readConfigFromPath(path.join(directory, 'config.toml'));
 
   if (!parsed) {
-    throw new Error('Failed to load content/config.toml');
+    throw new Error('Failed to load content/config.md');
   }
 
   return parsed as SiteConfig;
@@ -100,8 +103,9 @@ export function getConfig(locale?: string): SiteConfig {
     }
 
     const normalizedLocale = normalizeLocale(locale);
-    const localizedPath = path.join(process.cwd(), `${DEFAULT_CONTENT_DIR}_${normalizedLocale}`, 'config.toml');
-    const localizedConfig = readConfigFromPath(localizedPath);
+    const directory = path.join(process.cwd(), `${DEFAULT_CONTENT_DIR}_${normalizedLocale}`);
+    const localizedConfig = readConfigFromPath(path.join(directory, 'config.md'))
+      || readConfigFromPath(path.join(directory, 'config.toml'));
 
     return mergeConfig(baseConfig, localizedConfig);
   } catch (error) {

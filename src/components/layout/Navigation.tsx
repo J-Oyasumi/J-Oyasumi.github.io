@@ -64,7 +64,10 @@ export default function Navigation({
             className="nb-tab"
             aria-current={isActive(item) ? 'page' : undefined}
           >
-            {item.title}
+            <span className="nb-tab-label">
+              <span>{item.title}</span>
+              {item.emoji && <span className="nb-tab-emoji" aria-hidden="true">{item.emoji}</span>}
+            </span>
           </Link>
         ))}
       </nav>

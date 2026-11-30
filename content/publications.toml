@@ -1,9 +1,0 @@
-type = "publication"
-title = "Publications"
-research_areas = [
-  "Humanoid Loco-Manipulation",
-  "Learning from Human Video",
-  "Robotic Foundation Model",
-]
-description = "\\* equal contribution"
-source = "publications.bib"

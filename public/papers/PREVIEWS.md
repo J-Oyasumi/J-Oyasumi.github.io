@@ -18,7 +18,7 @@ and `faststart` for progressive playback.
 
 To configure a clip, keep `preview={teaser-file}`, add
 `preview_video={clip-file.mp4}` and `preview_ratio={width / height}` to the paper
-in `content/publications.bib`, and export `clip-file.webp` as the video poster.
+in the corresponding `content/publications/*.md` file, and export `clip-file.webp` as the video poster.
 Previews loop automatically without playback controls or click interaction.
 Playback is limited to visible previews in the active tab. Reduced-motion visits
 show the static poster.

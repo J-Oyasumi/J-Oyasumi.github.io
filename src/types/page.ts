@@ -1,5 +1,5 @@
 export interface BasePageConfig {
-    type: 'about' | 'publication' | 'card' | 'text';
+    type: 'about' | 'publication' | 'card' | 'text' | 'life';
     title: string;
     description?: string;
 }
@@ -31,4 +31,31 @@ export interface CardItem {
 export interface CardPageConfig extends BasePageConfig {
     type: 'card';
     items: CardItem[];
+}
+
+export interface LifePhoto {
+    title: string;
+    image: string;
+    alt: string;
+    width: number;
+    height: number;
+    note?: string;
+    sample?: boolean;
+    credit?: string;
+    source?: string;
+}
+
+export interface LifePageConfig extends BasePageConfig {
+    type: 'life';
+    description_source?: string;
+    preview_note?: string;
+    albums: {
+        id: string;
+        title: string;
+        description?: string;
+        description_source?: string;
+        source?: string;
+        layout?: 'spread' | 'stickers';
+        photos: LifePhoto[];
+    }[];
 }

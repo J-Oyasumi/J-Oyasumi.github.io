@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getPageConfig, getMarkdownContent, getBibtexContent } from '@/lib/content';
+import { getPageConfig, getMarkdownContent, getBibtexContent, getLifePageContent } from '@/lib/content';
 import { getConfig } from '@/lib/config';
 import { parseBibTeX } from '@/lib/bibtexParser';
 import DynamicPageClient, { type DynamicPageLocaleData } from '@/components/pages/DynamicPageClient';
@@ -8,6 +8,7 @@ import {
   PublicationPageConfig,
   TextPageConfig,
   CardPageConfig,
+  LifePageConfig,
 } from '@/types/page';
 
 import { Metadata } from 'next';
@@ -45,6 +46,10 @@ function loadDynamicPageData(slug: string, locale?: string): DynamicPageLocaleDa
       type: 'card',
       config: pageConfig as CardPageConfig,
     };
+  }
+
+  if (pageConfig.type === 'life') {
+    return { type: 'life', config: getLifePageContent(pageConfig as LifePageConfig, locale) };
   }
 
   return null;

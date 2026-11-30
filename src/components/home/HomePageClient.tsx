@@ -12,9 +12,10 @@ import Misc, { MiscItem } from '@/components/home/Misc';
 import PublicationsList from '@/components/publications/PublicationsList';
 import TextPage from '@/components/pages/TextPage';
 import CardPage from '@/components/pages/CardPage';
+import LifePage from '@/components/pages/LifePage';
 import type { SiteConfig } from '@/lib/config';
 import { Publication } from '@/types/publication';
-import { CardPageConfig, PublicationPageConfig, TextPageConfig } from '@/types/page';
+import { CardPageConfig, PublicationPageConfig, TextPageConfig, LifePageConfig } from '@/types/page';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 
 interface SectionConfig {
@@ -36,7 +37,8 @@ type PageData =
   | { type: 'about'; id: string; sections: SectionConfig[] }
   | { type: 'publication'; id: string; config: PublicationPageConfig; publications: Publication[] }
   | { type: 'text'; id: string; config: TextPageConfig; content: string }
-  | { type: 'card'; id: string; config: CardPageConfig };
+  | { type: 'card'; id: string; config: CardPageConfig }
+  | { type: 'life'; id: string; config: LifePageConfig };
 
 export interface HomePageLocaleData {
   author: SiteConfig['author'];
@@ -73,6 +75,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
               )}
               {page.type === 'text' && <TextPage config={page.config} content={page.content} embedded={true} />}
               {page.type === 'card' && <CardPage config={page.config} embedded={true} />}
+              {page.type === 'life' && <LifePage config={page.config} embedded={true} />}
             </div>
           );
         }

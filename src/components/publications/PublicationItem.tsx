@@ -5,6 +5,7 @@ import { Publication } from '@/types/publication';
 import { useMessages } from '@/lib/i18n/useMessages';
 import FormattedBibTeXText from './FormattedBibTeXText';
 import PublicationPreview from './PublicationPreview';
+import { InlineMarkdown } from '@/components/ui/NotebookMarkdown';
 
 // BibTeX fields are sometimes written without a scheme ("lab.github.io/project").
 const withScheme = (url: string) => (/^[a-z]+:\/\//i.test(url) ? url : `https://${url}`);
@@ -48,7 +49,7 @@ export default function PublicationItem({ pub, variant = 'full', headingLevel = 
                     <strong>{citationVenue}</strong>
                 </p>}
                 {showDetails && pub.description && (
-                    <p className="nb-desc"><strong className="nb-tldr-label">TL;DR:</strong>{' '}{pub.description}</p>
+                    <p className="nb-desc"><strong className="nb-tldr-label">TL;DR:</strong>{' '}<InlineMarkdown>{pub.description}</InlineMarkdown></p>
                 )}
                 {(links.length > 0 || (showDetails && pub.abstract)) && (
                     <p className="nb-pub-links">

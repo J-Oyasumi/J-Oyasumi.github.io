@@ -1,6 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import { parse } from 'smol-toml';
+import type { LifePageConfig } from '@/types/page';
+import { parseMarkdownDocument } from './markdown';
 
 const DEFAULT_CONTENT_DIR = 'content';
 
@@ -43,27 +45,70 @@ function readFirstAvailableFile(filename: string, locale?: string): string {
 }
 
 export function getMarkdownContent(filename: string, locale?: string): string {
-  return readFirstAvailableFile(filename, locale);
+  return parseMarkdownDocument(readFirstAvailableFile(filename, locale)).content;
 }
 
 export function getBibtexContent(filename: string, locale?: string): string {
-  return readFirstAvailableFile(filename, locale);
+  if (filename.endsWith('.bib')) return readFirstAvailableFile(filename, locale);
+
+  const directory = getCandidateFilePaths(filename, locale).find((candidate) => fs.existsSync(candidate));
+  if (!directory) throw new Error(`Missing publications folder: ${filename}`);
+  return fs.readdirSync(directory).filter((file) => file.endsWith('.md')).sort().map((file) => {
+    const { data, content } = parseMarkdownDocument(fs.readFileSync(path.join(directory, file), 'utf-8'));
+    const { id, entry_type, ...fields } = data;
+    if (!id || !fields.title || !fields.author || !fields.year) {
+      throw new Error(`Publication ${file} needs id, title, author, and year.`);
+    }
+    if (content.trim()) fields.description = content.trim();
+    const tags = Object.entries(fields).map(([key, value]) => `  ${key} = {${String(value)}}`).join(',\n');
+    return `@${entry_type || 'misc'}{${id},\n${tags}\n}`;
+  }).join('\n\n');
 }
 
-export function getTomlContent<T>(filename: string, locale?: string): T | null {
+export function getStructuredContent<T>(filename: string, locale?: string): T | null {
   const content = readFirstAvailableFile(filename, locale);
   if (!content) {
     return null;
   }
 
   try {
+    if (filename.endsWith('.md')) {
+      const document = parseMarkdownDocument(content);
+      if (document.content.trim()) document.data.description = document.content.trim();
+      return document.data as T;
+    }
     return parse(content) as unknown as T;
   } catch (error) {
-    console.error(`Error parsing TOML file ${filename}:`, error);
-    return null;
+    throw new Error(`Error parsing content file ${filename}`, { cause: error });
   }
 }
 
 export function getPageConfig<T = unknown>(pageName: string, locale?: string): T | null {
-  return getTomlContent<T>(`${pageName}.toml`, locale);
+  for (const directory of getCandidateFilePaths('', locale)) {
+    for (const extension of ['md', 'toml']) {
+      if (fs.existsSync(path.join(directory, `${pageName}.${extension}`))) {
+        return getStructuredContent<T>(`${pageName}.${extension}`, locale);
+      }
+    }
+  }
+  return null;
+}
+
+export function getLifePageContent(config: LifePageConfig, locale?: string): LifePageConfig {
+  return {
+    ...config,
+    description: config.description_source
+      ? getMarkdownContent(config.description_source, locale)
+      : config.description,
+    albums: config.albums.map((album) => {
+      const document = album.source ? getStructuredContent<LifePageConfig['albums'][number]>(album.source, locale) : null;
+      return {
+        ...album,
+        ...document,
+        description: document?.description ?? (album.description_source
+          ? getMarkdownContent(album.description_source, locale)
+          : album.description),
+      };
+    }),
+  };
 }
