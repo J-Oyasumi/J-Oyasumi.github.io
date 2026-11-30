@@ -15,8 +15,11 @@ npm run dev      # 打开 http://localhost:3000，改 content/ 后刷新即可�
 
 ## 上线
 
-推送到 `main` 分支后，GitHub Actions 会自动构建并部署到 https://hanjiang.site（约 1–2 分钟）。
-也可以在 GitHub 仓库的 Actions 页面手动点 **Run workflow**。
+推送到 `main` 分支后，Vercel 会从 GitHub 仓库自动构建并部署。
+生产地址：https://hanjiang-homepage.vercel.app/ 。自定义域名 `hanjiang.site` 需在 DNS 指向 Vercel 后生效。
+
+Vercel 项目为 `hanjiang-homepage`，使用 Next.js 预设、Node.js 22 和构建命令 `npm run build`。
+构建仍采用静态导出；部署状态和日志可在 Vercel 项目的 Deployments 页面查看。
 
 ---
 
