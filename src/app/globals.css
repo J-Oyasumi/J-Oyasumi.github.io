@@ -201,9 +201,13 @@ body {
 .nb-when { font: 500 14px/1.5 var(--font-sans); letter-spacing: normal; color: var(--neutral-600); text-transform: none; padding-top: 4px; font-variant-numeric: tabular-nums; }
 .nb-entry b, .nb-entry strong { font-weight: 600; }
 .nb-meta { display: block; font-size: 15px; color: var(--neutral-600); }
-.nb-org { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
-.nb-logo { flex: none; width: 44px; height: 44px; padding: 3px; background: #FFFFFF; border: 1px solid var(--box-border); box-shadow: 2px 2px 0 var(--box-shadow); }
+.nb-org { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.nb-logo { flex: none; width: 56px; height: 56px; padding: 4px; background: #FFFFFF; border: 1px solid var(--box-border); box-shadow: 2px 2px 0 var(--box-shadow); }
 .nb-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+:is(#education, #experience) .nb-log > li { align-items: center; }
+:is(#education, #experience) .nb-when { font-size: 15px; padding-top: 0; }
+.nb-org .nb-entry { font-size: 18px; line-height: 1.5; }
+.nb-org .nb-meta { margin-top: 2px; font-size: 16px; }
 .nb-misc { margin: 0; padding-left: 1.2em; list-style: disc; }
 
 /* Visitor map: a small framed print at the foot of the home page */
