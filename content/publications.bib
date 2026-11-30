@@ -1,6 +1,9 @@
 @comment{
   新增论文：复制下面整段，去掉开头的 % 号，放到最上面（越新越靠前），再改内容。
   作者名后加 * 表示共同一作；你的名字会自动高亮。配图放在 public/papers/，preview 只写文件名。
+  循环预览视频同样放在 public/papers/，用 preview_video 填写 MP4 文件名，preview_ratio 填写原始宽高比。
+  同名 WebP 为视频封面（例如 demo.mp4 / demo.webp）；preview 保留加载失败时使用的原始配图。
+  research_area 指定论文分组：humanoid-loco-manipulation / learning-from-human-video / robotic-foundation-model。
   不需要的字段整行删掉即可。
 
   % @misc{shortkey2026,
@@ -19,27 +22,36 @@
 
 @misc{jiang2026colm,
       selected={true},
+      research_area={humanoid-loco-manipulation},
       title={CoLM: Controllable Text-Driven Humanoid Locomanipulation Generation},
       author={Han Jiang* and Siheng Zhao* and Ting-Hsuan Chen and Yue Wang},
       year={2026},
-      venue={Under Review},
+      venue={arXiv preprint},
       preview={CoLM.jpg},
-      website={https://anonymous.4open.science/w/CoLM-website/}
+      preview_video={CoLM-preview.mp4},
+      preview_ratio={560 / 240},
+      website={https://anonymous.4open.science/w/CoLM-website/},
+      description={Generate humanoid-object motion from text, with control over target object poses and trajectories.}
 }
 
 @misc{chen2026heaveho,
       selected={true},
+      research_area={humanoid-loco-manipulation},
       title={Heave-Ho: Decentralized Long-Horizon Multi-Humanoid Collaboration},
       author={Ting-Hsuan Chen* and Siheng Zhao* and Han Jiang* and Qi Pan and Louison Lu and Jiaheng Luo and Henghui Bao and Yiyu Chen and Quan Nguyen and Yue Wang},
       year={2026},
       venue={arXiv preprint},
       preview={Heave-Ho.jpg},
+      preview_video={Heave-Ho-preview.mp4},
+      preview_ratio={560 / 316},
       code={https://github.com/heaveho-humanoid/Heave-Ho},
-      website={https://heaveho-humanoid.github.io/}
+      website={https://heaveho-humanoid.github.io/},
+      description={Enable humanoid teams to tackle long-horizon tasks through decentralized control and vision-language planning.}
 }
 
 @misc{ren2026c2dex,
-      selected={true},
+      selected={false},
+      research_area={learning-from-human-video},
       title={C2Dex: Contact-Consistent Reconstruction and Retargeting for Dexterous Manipulation from Monocular Video},
       author={Jie Ren* and Zhehao Jiang* and Yinhong Yang* and Haorui Jia and Han Jiang and Ben Li and Yao Yao and Cheng Lin and Qiu Shen and Zhenshan Bing and Xiao-Xiao Long and Xun Cao},
       year={2026},
@@ -48,24 +60,32 @@
       archivePrefix={arXiv},
       primaryClass={cs.RO},
       preview={C2Dex.jpg},
+      preview_video={C2Dex-preview.mp4},
+      preview_ratio={560 / 316},
       url={https://arxiv.org/abs/2608.07045},
       code={https://github.com/K-Jie/C2Dex_code},
-      website={https://k-jie.github.io/C2Dex/}
+      website={https://k-jie.github.io/C2Dex/},
+      description={Turn monocular human videos into dexterous robot motions while preserving hand-object contacts.}
 }
 
 @misc{tong2026pointaction,
-      selected={true},
+      selected={false},
+      research_area={robotic-foundation-model},
       title={PointAction: 3D Points as Universal Action Representations for Robot Control},
       author={Mutian Tong* and Han Jiang* and Qiao Feng and Lingjie Liu and Jiatao Gu},
       year={2026},
       venue={CVPR 2026 4DV Workshop},
       preview={PointAction.webp},
+      preview_video={PointAction-preview.mp4},
+      preview_ratio={560 / 316},
       url={https://arxiv.org/abs/2606.03943},
-      website={oriontmt.github.io/pointaction}
+      website={oriontmt.github.io/pointaction},
+      description={Use dynamic 3D points to turn video predictions into robot actions that transfer across embodiments.}
 }
 
 @misc{chen2025acditadaptivecoordinationdiffusion,
-      selected={true},
+      selected={false},
+      research_area={robotic-foundation-model},
       title={AC-DiT: Adaptive Coordination Diffusion Transformer for Mobile Manipulation}, 
       author={Sixiang Chen* and Jiaming Liu* and Siyuan Qian* and Han Jiang and Lily Li and Renrui Zhang and Zhuoyang Liu and Chenyang Gu and Chengkai Hou and Pengwei Wang and Zhongyuan Wang and Shanghang Zhang},
       year={2025},
@@ -77,5 +97,7 @@
       code={https://github.com/PKU-HMI-Lab/AC-DiT},
       website={https://ac-dit.github.io/},
       preview={AC-DiT.png},
-      description={A novel diffusion-based model for mobile manipulation with adaptive coordination with robot base and arm.}
+      preview_video={AC-DiT-preview.mp4},
+      preview_ratio={560 / 316},
+      description={Use a diffusion model to adaptively coordinate the robot base and arm during mobile manipulation.}
 }

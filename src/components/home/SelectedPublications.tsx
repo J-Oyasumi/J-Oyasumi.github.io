@@ -17,12 +17,13 @@ export default function SelectedPublications({ publications, title, enableOnePag
     return (
         <section className="nb-section" id="selected-publications" aria-labelledby="selected-publications-h">
             <h2 id="selected-publications-h" className="nb-h2">{title || messages.home.selectedPublications}</h2>
+            <p className="nb-note">{messages.publications.equalContribution}</p>
             <div>
-                {publications.map((pub) => <PublicationItem key={pub.id} pub={pub} />)}
+                {publications.map((pub) => <PublicationItem key={pub.id} pub={pub} variant="selected" />)}
             </div>
             <p className="nb-pub-links" style={{ marginTop: 16 }}>
                 <Link href={enableOnePageMode ? '/#publications' : '/publications'}>
-                    <span>{messages.home.viewAll} →</span>
+                    <span>{messages.home.viewAll}</span>
                 </Link>
             </p>
         </section>

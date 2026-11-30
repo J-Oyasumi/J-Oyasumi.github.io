@@ -30,6 +30,13 @@ title = "About"
 # source = "news.toml"
 
 [[sections]]
+id = "featured_publications"
+type = "publications"
+title = "Selected Publications"
+filter = "selected"
+limit = 2
+
+[[sections]]
 id = "education"
 type = "education"
 title = "Education"
@@ -40,14 +47,6 @@ id = "experience"
 type = "experience"
 title = "Experience"
 source = "experience.toml"
-
-
-# [[sections]]
-# id = "featured_publications"
-# type = "publications"
-# title = "Selected Publications"
-# filter = "selected"
-# limit = 5
 
 
 [[sections]]

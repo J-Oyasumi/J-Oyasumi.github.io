@@ -59,12 +59,19 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
 
     // Parse tags/keywords
     const keywords = tags.keywords?.split(',').map((k: string) => k.trim()) || [];
+    const researchAreas: Record<string, ResearchArea> = {
+      'humanoid-loco-manipulation': 'humanoid-loco-manipulation',
+      'learning-from-human-video': 'learning-from-human-video',
+      'robotic-foundation-model': 'robotic-foundation-model',
+    };
 
     // Parse selected field (convert string to boolean)
     const selected = tags.selected === 'true' || tags.selected === 'yes';
 
     // Parse preview field (remove braces if present)
     const preview = tags.preview?.replace(/[{}]/g, '');
+    const previewVideo = tags.preview_video?.replace(/[{}]/g, '');
+    const previewRatio = tags.preview_ratio?.replace(/[{}]/g, '');
     const title = parseBibTeXInline(tags.title || 'Untitled');
 
     // Create publication object
@@ -79,7 +86,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       status: 'published',
       tags: keywords,
       keywords,
-      researchArea: detectResearchArea(tags.title, keywords),
+      researchArea: researchAreas[tags.research_area?.trim().toLowerCase()] || detectResearchArea(tags.title, keywords),
 
       // Optional fields
       journal: cleanBibTeXString(tags.journal),
@@ -96,9 +103,11 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       description: cleanBibTeXString(tags.description || tags.note),
       selected,
       preview,
+      previewVideo,
+      previewRatio,
 
       // Store original BibTeX (excluding custom fields)
-      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code', 'website', 'venue']),
+      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'preview_video', 'preview_ratio', 'description', 'keywords', 'code', 'website', 'venue', 'research_area']),
     };
 
     // Clean up undefined fields

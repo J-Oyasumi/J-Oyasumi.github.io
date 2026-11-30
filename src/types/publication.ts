@@ -51,6 +51,8 @@ export interface Publication {
   featured?: boolean;
   selected?: boolean;
   preview?: string;
+  previewVideo?: string;
+  previewRatio?: string;
   summary?: string;
   researchArea: ResearchArea;
   description?: string;
@@ -76,6 +78,9 @@ export type PublicationStatus =
   | 'draft';
 
 export type ResearchArea =
+  | 'humanoid-loco-manipulation'
+  | 'learning-from-human-video'
+  | 'robotic-foundation-model'
   | 'ai-healthcare'
   | 'signal-processing'
   | 'reliability-engineering'

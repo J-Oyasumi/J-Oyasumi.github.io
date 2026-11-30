@@ -1,18 +1,23 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { Publication } from '@/types/publication';
 import { useMessages } from '@/lib/i18n/useMessages';
 import FormattedBibTeXText from './FormattedBibTeXText';
+import PublicationPreview from './PublicationPreview';
 
 // BibTeX fields are sometimes written without a scheme ("lab.github.io/project").
 const withScheme = (url: string) => (/^[a-z]+:\/\//i.test(url) ? url : `https://${url}`);
 
-export default function PublicationItem({ pub }: { pub: Publication }) {
+export default function PublicationItem({ pub, variant = 'full', headingLevel = 3 }: { pub: Publication; variant?: 'full' | 'selected'; headingLevel?: 2 | 3 | 4 }) {
     const messages = useMessages();
     const [showAbstract, setShowAbstract] = useState(false);
+    const showDetails = variant === 'full';
+    const PaperTitle = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
     const venue = pub.venue || pub.journal || pub.conference;
+    const citationVenue = venue && pub.year && venue.includes(String(pub.year))
+        ? venue
+        : [venue, pub.year].filter(Boolean).join(', ');
 
     const links = [
         pub.url && { label: messages.publications.paper, href: pub.url },
@@ -24,12 +29,10 @@ export default function PublicationItem({ pub }: { pub: Publication }) {
     return (
         <article className={pub.preview ? 'nb-pub' : 'nb-pub no-figure'}>
             {pub.preview && (
-                <figure>
-                    <Image src={`/papers/${pub.preview}`} alt={`${pub.title} teaser figure`} width={440} height={275} />
-                </figure>
+                <PublicationPreview title={pub.title} poster={pub.preview} video={pub.previewVideo} aspectRatio={pub.previewRatio} showControls={showDetails} />
             )}
             <div>
-                <h3><FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} /></h3>
+                <PaperTitle className="nb-pub-title"><FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} /></PaperTitle>
                 <p className="nb-authors">
                     {pub.authors.map((author, idx) => {
                         const name = `${author.name}${author.isCorresponding ? '*' : ''}${author.isCoAuthor ? '#' : ''}`;
@@ -41,25 +44,27 @@ export default function PublicationItem({ pub }: { pub: Publication }) {
                         );
                     })}
                 </p>
-                <p className="nb-venue">
-                    {venue && pub.year && venue.includes(String(pub.year)) ? venue : [venue, pub.year].filter(Boolean).join(', ')}
-                </p>
-                {pub.description && <p className="nb-desc">{pub.description}</p>}
-                {(links.length > 0 || pub.abstract) && (
+                {showDetails && <p className="nb-venue">
+                    <strong>{citationVenue}</strong>
+                </p>}
+                {showDetails && pub.description && (
+                    <p className="nb-desc"><strong className="nb-tldr-label">TL;DR:</strong>{' '}{pub.description}</p>
+                )}
+                {(links.length > 0 || (showDetails && pub.abstract)) && (
                     <p className="nb-pub-links">
                         {links.map((link) => (
                             <a key={link.label} href={withScheme(link.href)} target="_blank" rel="noopener noreferrer">
                                 <span>{link.label}</span>
                             </a>
                         ))}
-                        {pub.abstract && (
+                        {showDetails && pub.abstract && (
                             <button type="button" aria-expanded={showAbstract} onClick={() => setShowAbstract(!showAbstract)}>
                                 <span>{messages.publications.abstract}</span>
                             </button>
                         )}
                     </p>
                 )}
-                {showAbstract && pub.abstract && <p className="nb-abstract">{pub.abstract}</p>}
+                {showDetails && showAbstract && pub.abstract && <p className="nb-abstract">{pub.abstract}</p>}
             </div>
         </article>
     );

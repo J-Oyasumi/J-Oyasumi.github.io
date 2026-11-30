@@ -16,6 +16,10 @@ export interface LocaleMessages {
     code: string;
     paper: string;
     website: string;
+    playPreview: string;
+    pausePreview: string;
+    equalContribution: string;
+    otherResearch: string;
   };
 }
 
@@ -28,7 +32,7 @@ const en: LocaleMessages = {
   home: {
     news: 'News',
     selectedPublications: 'Selected Publications',
-    viewAll: 'View All',
+    viewAll: 'View all publications',
   },
   publications: {
     searchPlaceholder: 'Search publications...',
@@ -37,6 +41,10 @@ const en: LocaleMessages = {
     code: 'Code',
     paper: 'Paper',
     website: 'Project Page',
+    playPreview: 'Play preview',
+    pausePreview: 'Pause preview',
+    equalContribution: '* Equal contribution',
+    otherResearch: 'Other Research',
   },
 };
 
@@ -49,7 +57,7 @@ const zh: LocaleMessages = {
   home: {
     news: '新闻',
     selectedPublications: '代表论文',
-    viewAll: '查看全部',
+    viewAll: '查看全部论文',
   },
   publications: {
     searchPlaceholder: '搜索论文...',
@@ -58,6 +66,10 @@ const zh: LocaleMessages = {
     code: '代码',
     paper: '论文',
     website: '项目主页',
+    playPreview: '播放预览',
+    pausePreview: '暂停预览',
+    equalContribution: '* 共同第一作者',
+    otherResearch: '其他研究',
   },
 };
 
