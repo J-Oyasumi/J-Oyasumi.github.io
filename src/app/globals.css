@@ -127,7 +127,7 @@ body {
 /* ============================ 3. Components ============================ */
 
 
-.nb-wrap, .nb-topbar { max-width: 1000px; margin: 0 auto; }
+.nb-wrap, .nb-topbar { max-width: 1120px; margin: 0 auto; }
 .nb-wrap { padding: 0 24px; }
 .nb-rule { border: 0; border-top: 2px solid var(--rule); margin: 40px 0; }
 .nb-mono { font-family: var(--font-mono); letter-spacing: .06em; }
@@ -224,18 +224,12 @@ body {
 .nb-pub-group-header { margin-bottom: 24px; }
 .nb-pub-group-title { margin: 0; font: 600 clamp(20px, 2.2vw, 24px)/1.35 var(--font-sans); letter-spacing: -.02em; color: var(--neutral-600); overflow-wrap: anywhere; }
 .nb-note { font-family: var(--font-mono); font-size: 13px; color: var(--neutral-600); margin: -12px 0 24px; }
-.nb-pub { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; padding: 24px 0; border-top: 1px solid var(--hairline); }
+.nb-pub { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; padding: 24px 0; border-top: 1px solid var(--hairline); }
 .nb-pub:first-child { border-top: 0; padding-top: 0; }
 .nb-pub.no-figure { grid-template-columns: minmax(0, 1fr); }
-.nb-pub figure { margin: 0; padding: 0; align-self: start; }
+.nb-pub figure { margin: 0; padding: 6px; background: #FFFFFF; border: 1px solid var(--box-border); box-shadow: 4px 4px 0 var(--box-shadow); align-self: start; }
 .nb-pub figure img, .nb-pub figure video { display: block; width: 100%; height: auto; }
 .nb-pub-preview { position: relative; }
-.nb-preview-surface { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.nb-preview-surface:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.nb-preview-toggle { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 36px; height: 36px; padding: 8px; border: 1px solid #FFFFFF; border-radius: 50%; color: #FFFFFF; background: #202124; cursor: pointer; }
-.nb-preview-toggle:hover { background: #3C4043; }
-.nb-preview-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.nb-preview-toggle svg { width: 18px; height: 18px; }
 .nb-pub-title { margin: 0; font: 600 19px/1.35 var(--font-sans); color: var(--foreground); overflow-wrap: anywhere; }
 .nb-authors { margin: 8px 0 0; font-size: 15px; color: var(--neutral-600); }
 .nb-me { color: var(--foreground); font-weight: 600; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--me) 45%, transparent) 62%); }

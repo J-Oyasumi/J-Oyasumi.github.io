@@ -29,7 +29,7 @@ export default function PublicationItem({ pub, variant = 'full', headingLevel = 
     return (
         <article className={pub.preview ? 'nb-pub' : 'nb-pub no-figure'}>
             {pub.preview && (
-                <PublicationPreview title={pub.title} poster={pub.preview} video={pub.previewVideo} aspectRatio={pub.previewRatio} showControls={showDetails} />
+                <PublicationPreview title={pub.title} poster={pub.preview} video={pub.previewVideo} aspectRatio={pub.previewRatio} />
             )}
             <div>
                 <PaperTitle className="nb-pub-title"><FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} /></PaperTitle>

@@ -2,24 +2,17 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { PauseIcon, PlayIcon } from '@heroicons/react/24/solid';
-import { useMessages } from '@/lib/i18n/useMessages';
 
 interface PublicationPreviewProps {
     title: string;
     poster: string;
     video?: string;
     aspectRatio?: string;
-    showControls?: boolean;
 }
 
-export default function PublicationPreview({ title, poster, video, aspectRatio, showControls = true }: PublicationPreviewProps) {
-    const messages = useMessages();
+export default function PublicationPreview({ title, poster, video, aspectRatio }: PublicationPreviewProps) {
     const figureRef = useRef<HTMLElement>(null);
     const videoRef = useRef<HTMLVideoElement>(null);
-    const intentRef = useRef<'auto' | 'play' | 'pause'>('auto');
-    const updatePlaybackRef = useRef<(() => void) | null>(null);
-    const [playing, setPlaying] = useState(false);
     const [failed, setFailed] = useState(false);
 
     useEffect(() => {
@@ -30,8 +23,7 @@ export default function PublicationPreview({ title, poster, video, aspectRatio, 
         const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
         let visible = false;
         const updatePlayback = () => {
-            const shouldPlay = visible && !document.hidden &&
-                (intentRef.current === 'play' || (intentRef.current === 'auto' && !preference.matches));
+            const shouldPlay = visible && !document.hidden && !preference.matches;
             if (!shouldPlay) {
                 media.pause();
                 return;
@@ -41,10 +33,9 @@ export default function PublicationPreview({ title, poster, video, aspectRatio, 
             if (!media.getAttribute('src')) media.src = `/papers/${video}`;
             media.muted = true;
             void media.play().catch(() => {
-                // Autoplay may be blocked by the browser; the play button remains usable.
+                // Keep the poster visible if the browser blocks muted autoplay.
             });
         };
-        updatePlaybackRef.current = updatePlayback;
         const observer = new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting;
             updatePlayback();
@@ -57,16 +48,10 @@ export default function PublicationPreview({ title, poster, video, aspectRatio, 
             observer.disconnect();
             preference.removeEventListener('change', updatePlayback);
             document.removeEventListener('visibilitychange', updatePlayback);
-            updatePlaybackRef.current = null;
             media.pause();
         };
     }, [video, failed]);
 
-    const togglePlayback = () => {
-        intentRef.current = videoRef.current && !videoRef.current.paused ? 'pause' : 'play';
-        updatePlaybackRef.current?.();
-    };
-    const playbackLabel = `${playing ? messages.publications.pausePreview : messages.publications.playPreview}: ${title}`;
     const media = video && !failed ? (
         <video
             ref={videoRef}
@@ -78,33 +63,14 @@ export default function PublicationPreview({ title, poster, video, aspectRatio, 
             loop
             playsInline
             preload="none"
-            aria-label={showControls ? `${title} — ${messages.publications.playPreview}` : undefined}
-            aria-hidden={showControls ? undefined : true}
-            onPlay={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
+            aria-label={`${title} research preview`}
             onError={() => setFailed(true)}
         />
     ) : null;
 
     return (
         <figure ref={figureRef} className={video && !failed ? 'nb-pub-preview' : undefined}>
-            {video && !failed ? (
-                <>
-                    {showControls ? media : (
-                        <button className="nb-preview-surface" type="button" aria-label={playbackLabel} onClick={togglePlayback}>
-                            {media}
-                        </button>
-                    )}
-                    {showControls && <button
-                        className="nb-preview-toggle"
-                        type="button"
-                        aria-label={playbackLabel}
-                        onClick={togglePlayback}
-                    >
-                        {playing ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
-                    </button>}
-                </>
-            ) : (
+            {video && !failed ? media : (
                 <Image src={`/papers/${poster}`} alt={`${title} teaser figure`} width={440} height={275} />
             )}
         </figure>
