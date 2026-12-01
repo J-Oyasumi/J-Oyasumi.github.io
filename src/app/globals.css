@@ -152,12 +152,12 @@ body {
 .nb-tabs { display: flex; flex-wrap: wrap; gap: 0 4px; }
 .nb-tab {
   display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 10px;
-  font: 600 17px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase;
+  font: 600 18px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase;
   color: var(--neutral-600); text-decoration: none;
 }
 .nb-tab:hover { color: var(--foreground); }
 .nb-tab-label { position: relative; display: inline-flex; align-items: center; gap: 2px; height: 20px; white-space: nowrap; }
-.nb-tab-emoji { flex: none; font: 400 18px/1 var(--font-sans); letter-spacing: 0; transform: translateY(-4px); }
+.nb-tab-emoji { flex: none; font: 400 16px/1 var(--font-sans); letter-spacing: 0; transform: translateY(-2px); }
 .nb-tab[aria-current="page"] { color: var(--foreground); }
 .nb-tab[aria-current="page"] .nb-tab-label::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; background: currentColor; }
 .nb-icon-btn {
@@ -334,7 +334,7 @@ body {
   .nb-pub { grid-template-columns: 1fr; gap: 16px; }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 410px) {
   .nb-tabs { display: grid; grid-template-columns: max-content max-content; column-gap: 12px; }
 }
 
