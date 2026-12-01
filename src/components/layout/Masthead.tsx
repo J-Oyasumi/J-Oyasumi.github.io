@@ -3,13 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { SiteConfig } from '@/lib/config';
+import PixelAvatar from '@/components/home/PixelAvatar';
+import pixelStyles from '@/components/home/PixelAvatar.module.css';
 
-// Handwritten name + mono subtitle above every page, like a notebook's title line.
+// Handwritten name above every page, like a notebook's title line.
 // The name is the page's h1 only on the home page; other pages title themselves.
 export default function Masthead({ author }: { author: SiteConfig['author'] }) {
   const pathname = usePathname();
   const isHome = (pathname.replace(/\/$/, '') || '/') === '/';
-  const subtitle = [author.title, author.institution].filter(Boolean).join(' at ');
   const Name = isHome ? 'h1' : 'p';
 
   return (
@@ -19,9 +20,13 @@ export default function Masthead({ author }: { author: SiteConfig['author'] }) {
           {isHome ? author.name : <Link href="/">{author.name}</Link>}
           {author.name_zh && <span className="nb-name-zh" lang="zh-CN">{author.name_zh}</span>}
         </Name>
-        {subtitle && <p className="nb-sub nb-mono">{subtitle}</p>}
       </div>
-      <hr className="nb-rule" />
+      {isHome ? (
+        <div className={pixelStyles.rail}>
+          <hr />
+          <PixelAvatar />
+        </div>
+      ) : <hr className="nb-rule" />}
     </div>
   );
 }

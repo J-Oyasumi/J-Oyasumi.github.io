@@ -3,8 +3,11 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';
+import dynamic from 'next/dynamic';
 import { ChevronLeftIcon, ChevronRightIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import type { LifePageConfig, LifePhoto } from '@/types/page';
+
+const WanderingMap = dynamic(() => import('./WanderingMap'));
 
 function PhotoCredit({ photo }: { photo: LifePhoto }) {
     return (
@@ -21,7 +24,7 @@ export default function LifePage({ config, embedded = false }: { config: LifePag
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
     const dialogRef = useRef<HTMLDialogElement>(null);
     const dialogTitleId = useId();
-    const photos = config.albums.flatMap((album) => album.photos);
+    const photos = config.albums.flatMap((album) => album.photos || []);
     const activePhoto = activeIndex === null ? null : photos[activeIndex];
     const isOpen = activeIndex !== null;
     const AlbumTitle = embedded ? 'h3' : 'h2';
@@ -46,7 +49,7 @@ export default function LifePage({ config, embedded = false }: { config: LifePag
     return (
         <section id="life-top" className="nb-life" aria-label={config.title}>
             {config.albums.map((album, albumIndex) => {
-                const offset = config.albums.slice(0, albumIndex).reduce((count, item) => count + item.photos.length, 0);
+                const offset = config.albums.slice(0, albumIndex).reduce((count, item) => count + (item.photos?.length || 0), 0);
                 const isStickers = album.layout === 'stickers';
                 return (
                     <section key={album.id} id={`life-${album.id}`} className={`nb-life-album nb-life-album-${album.id}`} aria-labelledby={`life-${album.id}-title`}>
@@ -54,8 +57,8 @@ export default function LifePage({ config, embedded = false }: { config: LifePag
                             <AlbumTitle id={`life-${album.id}-title`}>{album.title}</AlbumTitle>
                             {album.description && <div className="nb-life-album-description"><ReactMarkdown components={{ a: ({ children, ...props }) => <a {...props} className="nb-link">{children}</a> }}>{album.description}</ReactMarkdown></div>}
                         </header>
-                        <div className={`nb-life-photos${isStickers ? ' nb-life-stickers' : ''}`}>
-                            {album.photos.map((photo, photoIndex) => (
+                        {album.map ? <WanderingMap places={album.map.places} /> : <div className={`nb-life-photos${isStickers ? ' nb-life-stickers' : ''}`}>
+                            {(album.photos || []).map((photo, photoIndex) => (
                                 <figure key={photo.image} className="nb-life-photo">
                                     <button type="button" className="nb-life-frame" aria-label={`View ${photo.title}${photo.sample ? ' (sample image)' : ''}`} onClick={() => setActiveIndex(offset + photoIndex)}>
                                         <Image src={photo.image} alt={photo.alt} width={photo.width} height={photo.height} priority={albumIndex === 0 && photoIndex === 0} sizes={isStickers ? '(max-width: 720px) 40vw, (max-width: 1000px) 28vw, 230px' : '(max-width: 720px) calc(100vw - 56px), (max-width: 1120px) 60vw, 650px'} />
@@ -67,7 +70,7 @@ export default function LifePage({ config, embedded = false }: { config: LifePag
                                     </figcaption>}
                                 </figure>
                             ))}
-                        </div>
+                        </div>}
                     </section>
                 );
             })}

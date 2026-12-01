@@ -3,6 +3,7 @@ import path from 'path';
 import { parse } from 'smol-toml';
 import type { LifePageConfig } from '@/types/page';
 import { parseMarkdownDocument } from './markdown';
+import { validateTravelPlaces } from './travel';
 
 const DEFAULT_CONTENT_DIR = 'content';
 
@@ -102,13 +103,16 @@ export function getLifePageContent(config: LifePageConfig, locale?: string): Lif
       : config.description,
     albums: config.albums.map((album) => {
       const document = album.source ? getStructuredContent<LifePageConfig['albums'][number]>(album.source, locale) : null;
-      return {
+      const merged = {
         ...album,
         ...document,
         description: document?.description ?? (album.description_source
           ? getMarkdownContent(album.description_source, locale)
           : album.description),
       };
+      return merged.map
+        ? { ...merged, map: { places: validateTravelPlaces(merged.map.places) } }
+        : merged;
     }),
   };
 }

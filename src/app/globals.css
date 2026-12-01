@@ -167,16 +167,17 @@ body {
 .nb-icon-btn:hover { color: var(--foreground); }
 .nb-icon-btn svg { width: 24px; height: 24px; stroke-width: 1.75; }
 
-.nb-masthead { padding-top: 16px; }
+.nb-masthead { padding-top: 48px; }
 .nb-masthead + .nb-rule { margin-top: 28px; }
 .nb-name { font: 700 clamp(44px, 7vw, 72px)/1.1 var(--font-script); margin: 0; letter-spacing: 0; color: var(--foreground); }
 .nb-name a { color: inherit; text-decoration: none; }
 .nb-name-zh { margin-left: .35em; font-family: 'Honglei Xingshu', 'Kaiti SC', 'STKaiti', serif; font-weight: 400; font-size: .55em; color: var(--neutral-600); }
-.nb-masthead .nb-sub { margin: 12px 0 0; font-size: 14px; color: var(--neutral-600); }
 
 .nb-h2 { font: 600 22px/1.3 var(--font-mono); letter-spacing: .02em; margin: 0 0 24px; color: var(--foreground); }
 .nb-section + .nb-section { margin-top: 72px; }
 .nb-page { padding-bottom: 96px; font-size: 17px; line-height: 1.7; }
+
+.nb-pub[id] { scroll-margin-top: 24px; }
 
 /* About: photo print + interests + links beside the bio */
 .nb-about { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 56px; align-items: stretch; }
@@ -229,7 +230,7 @@ body {
 .nb-publications-intro .nb-note { margin: 0; font: 400 14px/1.5 var(--font-sans); }
 .nb-pub-group + .nb-pub-group { margin-top: 24px; padding-top: 32px; border-top: 1px dashed var(--rule); }
 .nb-pub-group-header { margin-bottom: 24px; }
-.nb-pub-group-title { margin: 0; font: 600 clamp(20px, 2.2vw, 24px)/1.35 var(--font-sans); letter-spacing: -.02em; color: var(--neutral-600); overflow-wrap: anywhere; }
+.nb-pub-group-title { margin: 0; font: 600 clamp(20px, 2.2vw, 24px)/1.35 var(--font-mono); letter-spacing: -.02em; color: var(--neutral-600); overflow-wrap: anywhere; }
 .nb-note { font-family: var(--font-mono); font-size: 13px; color: var(--neutral-600); margin: -12px 0 24px; }
 .nb-pub { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; padding: 24px 0; border-top: 1px solid var(--hairline); }
 .nb-pub:first-child { border-top: 0; padding-top: 0; }
@@ -280,6 +281,35 @@ body {
 .nb-life-photo-note { color: var(--neutral-600); font-size: 15px; }
 .nb-life-credit { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; color: var(--neutral-600); font: 400 13px/1.5 var(--font-sans); }
 .nb-life-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.nb-wandering-map { width: min(900px, 100%); margin: 0 auto; }
+.nb-map-canvas { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: transparent; cursor: grab; }
+.nb-map-canvas.is-dragging { cursor: grabbing; }
+.nb-map-canvas svg { display: block; width: 100%; height: 100%; touch-action: pan-y; user-select: none; outline: none; }
+.nb-map-paper { fill: var(--background); }
+.nb-map-sphere-edge { fill: none; stroke: var(--neutral-400); stroke-width: .8; }
+.nb-map-graticule { fill: none; stroke: var(--neutral-300); stroke-opacity: .5; stroke-width: .6; }
+.nb-map-country { fill: var(--neutral-200); stroke: var(--background); stroke-width: .8; stroke-linejoin: round; }
+.dark .nb-map-country { fill: var(--neutral-300); }
+.nb-map-marker { cursor: pointer; outline: none; }
+.nb-map-pin-ring { fill: var(--background); r: 7; }
+.nb-map-pin { fill: var(--neutral-700); stroke: var(--background); stroke-width: 1.5; }
+.nb-map-marker.is-selected .nb-map-pin-ring, .nb-map-marker:hover .nb-map-pin-ring, .nb-map-marker:focus-visible .nb-map-pin-ring { fill: var(--hl-edge); r: 11; }
+.nb-map-marker:focus-visible .nb-map-pin-ring { stroke: var(--foreground); stroke-width: 2; }
+.nb-map-label rect { fill: var(--background); stroke: var(--hairline); stroke-width: 1; }
+.nb-map-label text { fill: var(--foreground); font: 500 14px var(--font-sans); }
+.nb-map-hint { position: absolute; bottom: 12px; left: 12px; right: 12px; margin: 0; text-align: center; color: var(--neutral-600); font: 400 13px/1.5 var(--font-sans); pointer-events: none; }
+.nb-map-hint span { margin: 0 6px; }
+.nb-map-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; }
+.nb-map-picker { min-width: 0; width: min(300px, 100%); }
+.nb-map-picker select { width: 100%; min-height: 44px; padding: 0 8px; border: 0; border-bottom: 1px solid var(--hairline); border-radius: 0; background: var(--background); color: var(--foreground); font: 500 15px/1.4 var(--font-sans); cursor: pointer; }
+.nb-map-zoom { display: flex; gap: 4px; flex: none; }
+.nb-map-zoom button { display: grid; place-items: center; width: 44px; height: 44px; padding: 10px; border: 0; background: transparent; color: var(--foreground); cursor: pointer; }
+.nb-map-zoom svg { width: 20px; height: 20px; stroke-width: 1.75; }
+.nb-map-zoom button:hover:enabled { background: var(--neutral-100); }
+.nb-map-zoom button:disabled { opacity: .35; cursor: default; }
+.nb-map-empty { color: var(--neutral-600); font-size: 16px; }
+.nb-map-canvas > svg:focus-visible, .nb-map-picker select:focus-visible { outline: 2px solid var(--foreground); outline-offset: -3px; }
+.nb-wandering-map .nb-map-zoom button:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
 .nb-life-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--hairline); font-size: 14px; }
 .nb-life-footer a { display: inline-flex; align-items: center; min-height: 44px; }
 .nb-life-lightbox { width: min(1120px, 94vw); max-width: none; max-height: 94dvh; margin: auto; padding: 20px 24px; border: 1px solid var(--box-border); background: var(--background); color: var(--foreground); overflow: auto; }
@@ -306,6 +336,11 @@ body {
   .nb-life-album .nb-life-photo:nth-child(n) { margin-top: 0; }
   .nb-life-album .nb-life-stickers .nb-life-photo:nth-child(n) { margin-top: var(--sticker-offset); }
   .nb-life-album + .nb-life-album { margin-top: 76px; }
+  .nb-map-hint { bottom: 8px; font-size: 12px; }
+  .nb-map-hint span { margin: 0 3px; }
+  .nb-map-toolbar { flex-wrap: wrap; padding-top: 8px; gap: 8px; }
+  .nb-map-picker { flex: 1 1 160px; }
+  .nb-map-zoom { margin-left: auto; }
   .nb-life-lightbox { width: 94vw; padding: 12px; }
   .nb-life-lightbox-heading h2 { font-size: 18px; }
   .nb-life-lightbox-footer { align-items: flex-start; flex-direction: column; gap: 16px; }
@@ -321,7 +356,7 @@ body {
   .nb-topbar { padding: 8px 8px 0; justify-content: space-between; }
   .nb-tabs { column-gap: 4px; }
   .nb-tab { padding: 0; letter-spacing: 0; }
-  .nb-masthead { padding-top: 16px; }
+  .nb-masthead { padding-top: 48px; }
   .nb-about { grid-template-columns: 1fr; gap: 32px; }
   .nb-profile { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 20px; align-items: start; }
   .nb-photo { padding: 5px 5px 6px; }

@@ -7,4 +7,6 @@ albums:
     source: life/cooking.md
   - id: outdoor
     source: life/outdoor.md
+  - id: wandering
+    source: life/wandering.md
 ---

@@ -1,0 +1,43 @@
+.rail { position: relative; margin: 16px 0 40px; }
+.rail > hr { border: 0; border-top: 2px solid var(--rule); margin: 0; }
+.avatar {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 4px);
+  width: 64px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.avatar svg { display: block; width: 100%; overflow: visible; image-rendering: pixelated; }
+.avatar:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.character { animation: breathe 3.2s steps(1, end) infinite; }
+.eyes { animation: blink 5.4s steps(1, end) infinite; transform-box: fill-box; transform-origin: center; }
+.arm { transform-origin: 24px 24px; }
+.avatar:hover .arm, .avatar:focus-visible .arm, .greeting .arm { animation: wave .45s steps(2, end) 4; }
+.bubble {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  right: 0;
+  padding: 4px 8px;
+  background: var(--box);
+  border: 2px solid var(--foreground);
+  color: var(--foreground);
+  box-shadow: 3px 3px 0 var(--box-shadow);
+  font: 600 13px/1.2 var(--font-mono);
+  opacity: 0;
+  pointer-events: none;
+}
+.bubble::after { content: ''; position: absolute; bottom: -5px; right: 9px; width: 6px; height: 5px; border-right: 2px solid var(--foreground); background: var(--box); }
+.avatar:hover .bubble, .avatar:focus-visible .bubble, .greeting .bubble { opacity: 1; }
+@keyframes breathe { 0%, 50%, 100% { transform: translateY(0); } 25%, 75% { transform: translateY(-1px); } }
+@keyframes blink { 0%, 44%, 48%, 100% { transform: scaleY(1); } 45%, 47% { transform: scaleY(.15); } }
+@keyframes wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(16deg); } }
+@media (max-width: 720px) {
+  .avatar { width: 48px; bottom: calc(100% - 3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar .character, .avatar .eyes, .avatar .arm { animation: none; }
+}

@@ -38,6 +38,10 @@ navigation:
     type: page
     target: about
     href: /
+  - title: Research
+    type: page
+    target: research
+    href: /research
   - title: Publications
     type: page
     target: publications

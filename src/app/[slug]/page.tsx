@@ -9,6 +9,7 @@ import {
   TextPageConfig,
   CardPageConfig,
   LifePageConfig,
+  ResearchPageConfig,
 } from '@/types/page';
 
 import { Metadata } from 'next';
@@ -39,6 +40,18 @@ function loadDynamicPageData(slug: string, locale?: string): DynamicPageLocaleDa
       config: textConfig,
       content,
     };
+  }
+
+  if (pageConfig.type === 'research') {
+    const researchConfig = pageConfig as ResearchPageConfig;
+    const publications = parseBibTeX(getBibtexContent('publications', locale), locale);
+    const knownIds = new Set(publications.map((paper) => paper.id));
+    for (const thread of researchConfig.threads) {
+      for (const id of thread.papers) {
+        if (!knownIds.has(id)) throw new Error(`Unknown Research publication: ${id}`);
+      }
+    }
+    return { type: 'research', config: researchConfig, publications };
   }
 
   if (pageConfig.type === 'card') {

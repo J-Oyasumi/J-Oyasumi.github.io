@@ -28,7 +28,7 @@ export default function PublicationItem({ pub, variant = 'full', headingLevel = 
     ].filter(Boolean) as Array<{ label: string; href: string }>;
 
     return (
-        <article className={pub.preview ? 'nb-pub' : 'nb-pub no-figure'}>
+        <article id={pub.id} className={pub.preview ? 'nb-pub' : 'nb-pub no-figure'}>
             {pub.preview && (
                 <PublicationPreview title={pub.title} poster={pub.preview} video={pub.previewVideo} aspectRatio={pub.previewRatio} />
             )}

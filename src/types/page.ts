@@ -1,5 +1,5 @@
 export interface BasePageConfig {
-    type: 'about' | 'publication' | 'card' | 'text' | 'life';
+    type: 'about' | 'publication' | 'card' | 'text' | 'life' | 'research';
     title: string;
     description?: string;
 }
@@ -13,6 +13,39 @@ export interface PublicationPageConfig extends BasePageConfig {
 export interface TextPageConfig extends BasePageConfig {
     type: 'text';
     source: string;
+}
+
+export interface ResearchPageConfig extends BasePageConfig {
+    type: 'research';
+    headline: string;
+    roadmap_title: string;
+    game: {
+        map_label: string;
+        hint: string;
+        mobile_hint: string;
+        paper_label: string;
+        goal_label: string;
+        direction_label: string;
+        next_question_label: string;
+    };
+    threads: {
+        id: string;
+        title: string;
+        motivation: string;
+        description: string;
+        obstacle: string;
+        next_question: string;
+        focus?: string;
+        papers: string[];
+    }[];
+    current: {
+        label: string;
+        node_title: string;
+        node_note: string;
+        description: string;
+        logo: string;
+    };
+    vision: { title: string; description: string };
 }
 
 export interface CardItem {
@@ -45,6 +78,14 @@ export interface LifePhoto {
     source?: string;
 }
 
+export interface TravelPlace {
+    id: string;
+    name: string;
+    latitude: number;
+    longitude: number;
+    region?: string;
+}
+
 export interface LifePageConfig extends BasePageConfig {
     type: 'life';
     description_source?: string;
@@ -56,6 +97,7 @@ export interface LifePageConfig extends BasePageConfig {
         description_source?: string;
         source?: string;
         layout?: 'spread' | 'stickers';
-        photos: LifePhoto[];
+        photos?: LifePhoto[];
+        map?: { places: TravelPlace[] };
     }[];
 }

@@ -7,6 +7,7 @@
 | 顶部姓名、身份、头像路径、联系方式、导航 | [config.md](config.md) |
 | About 简介正文 | [bio.md](bio.md) |
 | Research Interests、黄色提示语、首页各部分顺序 | [about.md](about.md) |
+| Research 页的主线、问题、论文分组、长期愿景 | [research.md](research.md) |
 | 学历、学位、日期、学校图标 | [education.md](education.md) |
 | 经历、角色、日期、导师、机构图标 | [experience.md](experience.md) |
 | Misc | [misc.md](misc.md) |
@@ -16,6 +17,7 @@
 | 每篇论文的标题、作者、链接、配图、TL;DR | [publications/](publications/) 中对应的 `.md` |
 | Cooking 介绍、标题、照片、图注 | [life/cooking.md](life/cooking.md) |
 | Outdoor 介绍、标题、照片、图注 | [life/outdoor.md](life/outdoor.md) |
+| Wandering 介绍、地图地点与区域 | [life/wandering.md](life/wandering.md) |
 | Life 各部分的顺序 | [life.md](life.md) |
 
 ## Markdown 文件怎么编辑
@@ -67,12 +69,34 @@ misc:
 - 新增论文时复制一份文件，改成唯一的 `id`。先按年份、月份排序，同一年月份相同时按文件名前的数字排序。
 - 保留当前公开状态和链接设置；投稿进度变化后再按实际情况更新。
 
+## Research 怎么编辑
+
+[research.md](research.md) 的 `---` 下方是一句开场介绍；顶部 `headline` 是主标题。`threads` 按研究经历顺序排列：AC-DiT → PointAction → CoLM → Heave-Ho → C2Dex。每篇的 `title` 是核心研究问题，`motivation` 用一句说明为什么做，`description` 用一句概括工作，`obstacle` 是地图下方关键词；`next_question` 用短语引出下一阶段。
+
+`papers` 填对应论文 Markdown 的 `id`，地图上的论文简称和详情链接自动读取现有 Publications 资料；点击链接会跳到对应条目。`current` 编辑地图中 Sharpa 节点的标题、图标与当前探索介绍；`vision` 编辑 Physical AGI 的长期愿景。`game` 编辑地图提示、按钮和详情栏目文字。点击地图项目、使用左右方向键或下方项目名称按钮均可切换，手机可横向滑动地图。
+
+地图展示研究兴趣的演变，不表示各论文之间存在直接方法依赖；Physical AGI 是长期目标。
+
 ## Life 照片怎么换
 
 Cooking 当前采用独立照片贴纸排版（`layout: stickers`）：每张有自己的白边、轻微旋转和上下错位，照片大小与比例有变化；桌面四列、平板三列、手机两列。调整列表顺序即可交换位置，也可以直接增减照片。删掉 `layout` 或改成 `spread` 可恢复普通相册布局。介绍文字直接写在下方正文中，会占满内容宽度。页面从 Cooking 开始，不显示额外的开场说明或分类导航。
 
 把照片放进 `public/life/`，在对应相册文件顶部的 `photos` 列表里填写路径、标题、描述和原始宽高。
 当前 Cooking 和 Outdoor 均使用自己的照片。未来如果使用示例图，需保留 `sample`、`credit`、`source` 标注；替换为自己的照片后再删除这些字段。
+
+## Wandering 地图怎么编辑
+
+[life/wandering.md](life/wandering.md) 的 `---` 下方直接写旅行介绍；上方每个地点填写 `id`、`name`、`latitude`、`longitude` 和可选的 `region`。经纬度顺序与字段名对应。`region` 显示在选中地点的名称旁，不再生成区域筛选按钮。
+
+新增地点可以复制现有条目，改成唯一的 `id`。地图只展示去过的地点，不根据列表顺序推断旅行路线或日期。
+
+从 My Maps 重新导入时，请导出包含地点的 KML / KMZ，取消 Network Link 选项，然后在仓库根目录执行：
+
+```bash
+python3 scripts/import-wandering.py "/path/to/places.kmz"
+```
+
+导入会更新地点列表并保留介绍正文。区域标签可在导入后编辑。地图底图和地点都随网站构建，不需要访客登录 Google，也不需要地图 API Key。
 
 ## 怎么预览和上线
 

@@ -49,7 +49,7 @@ export default function PublicationsList({ config, publications, embedded = fals
     return (
         <section className="nb-section" id="publications" aria-labelledby="publications-h">
             <header className="nb-publications-intro">
-                <Title id="publications-h" className="nb-h2 nb-publications-title">{config.title}</Title>
+                <Title id="publications-h" className={embedded ? 'nb-h2 nb-publications-title' : 'sr-only'}>{config.title}</Title>
                 {config.description && <p className="nb-note"><InlineMarkdown>{config.description}</InlineMarkdown></p>}
             </header>
 
