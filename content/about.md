@@ -7,7 +7,7 @@ profile:
     - Robot Learning
     - Humanoid Loco-Manipulation
     - Dexterous Manipulation
-  callout: I'm happy to chat about research and make new friends. Welcome to reach out! :)
+  callout: I'm happy to collaborate and make new friends. Feel free to reach out! :)
 sections:
   - id: about
     type: markdown
