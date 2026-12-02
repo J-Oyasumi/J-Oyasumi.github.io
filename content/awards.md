@@ -6,10 +6,10 @@ description: ""
 items:
   - title: Alishan Scholarship
     subtitle: Nanjing University
-    date: 2025-06
-    content: Top 1% of the students.
+    date: 2025-05
+    content: Awarded to undergraduates ranked in the top 1% academically to support their studies abroad.
   - title: Duxia Scholarship
     subtitle: Nanjing University
     date: 2024-09
-    content: Top 5% of the students.
+    content: Awarded to students ranked in the top 5% based on academic performance.
 ---
