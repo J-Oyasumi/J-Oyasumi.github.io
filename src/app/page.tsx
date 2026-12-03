@@ -1,191 +1,45 @@
 import { getConfig } from '@/lib/config';
-import { getMarkdownContent, getBibtexContent, getStructuredContent, getPageConfig, getLifePageContent } from '@/lib/content';
-import { parseBibTeX } from '@/lib/bibtexParser';
-import HomePageClient, { type HomePageLocaleData } from '@/components/home/HomePageClient';
-import type { ExperienceItem } from '@/components/home/Experience';
+import { getMarkdownContent, getStructuredContent, getPageConfig } from '@/lib/content';
+import { getPublications } from '@/lib/publications';
+import HomePage from '@/components/home/HomePage';
+import type { AboutConfig, HomeSection } from '@/types/home';
 import type { EducationItem } from '@/components/home/Education';
+import type { ExperienceItem } from '@/components/home/Experience';
 import type { MiscItem } from '@/components/home/Misc';
-import { Publication } from '@/types/publication';
-import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig, LifePageConfig } from '@/types/page';
-import { getRuntimeI18nConfig } from '@/lib/i18n/config';
+import type { NewsItem } from '@/components/home/News';
 
-interface SectionConfig {
-  id: string;
-  type: 'markdown' | 'publications' | 'list' | 'experience' | 'education' | 'misc';
-  title?: string;
-  source?: string;
-  filter?: string;
-  limit?: number;
-  content?: string;
-  publications?: Publication[];
-  items?: NewsItem[];
-  experienceItems?: ExperienceItem[];
-  educationItems?: EducationItem[];
-  miscItems?: MiscItem[];
-}
-
-interface NewsItem {
-  date: string;
-  content: string;
-}
-
-type PageData =
-  | { type: 'about'; id: string; sections: SectionConfig[] }
-  | { type: 'publication'; id: string; config: PublicationPageConfig; publications: Publication[] }
-  | { type: 'text'; id: string; config: TextPageConfig; content: string }
-  | { type: 'card'; id: string; config: CardPageConfig }
-  | { type: 'life'; id: string; config: LifePageConfig };
-
-function processSections(sections: SectionConfig[], locale?: string): SectionConfig[] {
-  return sections.map((section: SectionConfig) => {
+function loadSections(sections: HomeSection[]): HomeSection[] {
+  return sections.map((section) => {
     switch (section.type) {
       case 'markdown':
-        return {
-          ...section,
-          content: section.source ? getMarkdownContent(section.source, locale) : '',
-        };
+        return { ...section, content: section.source ? getMarkdownContent(section.source) : '' };
       case 'publications': {
-        const publicationConfig = getPageConfig<PublicationPageConfig>('publications', locale);
-        const bibtex = getBibtexContent(publicationConfig?.source || 'publications.bib', locale);
-        const allPubs = parseBibTeX(bibtex, locale);
-        const filteredPubs = section.filter === 'selected'
-          ? allPubs.filter((p) => p.selected)
-          : allPubs;
-        return {
-          ...section,
-          publications: filteredPubs.slice(0, section.limit || 5),
-        };
+        const papers = getPublications();
+        const selected = section.filter === 'selected' ? papers.filter((paper) => paper.selected) : papers;
+        return { ...section, publications: selected.slice(0, section.limit ?? 5) };
       }
-      case 'list': {
-        const newsData = section.source ? getStructuredContent<{ news: NewsItem[] }>(section.source, locale) : null;
-        return {
-          ...section,
-          items: newsData?.news || [],
-        };
-      }
-      case 'experience': {
-        const experienceData = section.source ? getStructuredContent<{ experience: ExperienceItem[] }>(section.source, locale) : null;
-        return {
-          ...section,
-          experienceItems: experienceData?.experience || [],
-        };
-      }
-      case 'education': {
-        const educationData = section.source ? getStructuredContent<{ education: EducationItem[] }>(section.source, locale) : null;
-        return {
-          ...section,
-          educationItems: educationData?.education || [],
-        };
-      }
-      case 'misc': {
-        const miscData = section.source ? getStructuredContent<{ misc: MiscItem[] }>(section.source, locale) : null;
-        return {
-          ...section,
-          miscItems: miscData?.misc || [],
-        };
-      }
-      default:
-        return section;
+      case 'list':
+        return { ...section, items: section.source ? getStructuredContent<{ news: NewsItem[] }>(section.source).news : [] };
+      case 'experience':
+        return { ...section, experienceItems: section.source ? getStructuredContent<{ experience: ExperienceItem[] }>(section.source).experience : [] };
+      case 'education':
+        return { ...section, educationItems: section.source ? getStructuredContent<{ education: EducationItem[] }>(section.source).education : [] };
+      case 'misc':
+        return { ...section, miscItems: section.source ? getStructuredContent<{ misc: MiscItem[] }>(section.source).misc : [] };
     }
   });
 }
 
-function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
-  const localeConfig = getConfig(locale);
-  const enableOnePageMode = localeConfig.features.enable_one_page_mode;
-
-  const aboutConfig = getPageConfig<{ profile?: { research_interests?: string[]; callout?: string }; sections?: SectionConfig[] }>('about', locale);
-  const researchInterests = aboutConfig?.profile?.research_interests;
-  const callout = aboutConfig?.profile?.callout;
-
-  let pagesToShow: PageData[] = [];
-
-  if (enableOnePageMode) {
-    pagesToShow = localeConfig.navigation
-      .filter((item) => item.type === 'page')
-      .map((item) => {
-        const rawConfig = getPageConfig(item.target, locale);
-        if (!rawConfig) return null;
-
-        const pageConfig = rawConfig as BasePageConfig;
-
-        if (pageConfig.type === 'about' || 'sections' in (rawConfig as object)) {
-          return {
-            type: 'about',
-            id: item.target,
-            sections: processSections((rawConfig as { sections: SectionConfig[] }).sections || [], locale),
-          } as PageData;
-        }
-
-        if (pageConfig.type === 'publication') {
-          const pubConfig = pageConfig as PublicationPageConfig;
-          const bibtex = getBibtexContent(pubConfig.source, locale);
-          return {
-            type: 'publication',
-            id: item.target,
-            config: pubConfig,
-            publications: parseBibTeX(bibtex, locale),
-          } as PageData;
-        }
-
-        if (pageConfig.type === 'text') {
-          const textConfig = pageConfig as TextPageConfig;
-          return {
-            type: 'text',
-            id: item.target,
-            config: textConfig,
-            content: getMarkdownContent(textConfig.source, locale),
-          } as PageData;
-        }
-
-        if (pageConfig.type === 'card') {
-          return {
-            type: 'card',
-            id: item.target,
-            config: pageConfig as CardPageConfig,
-          } as PageData;
-        }
-
-        if (pageConfig.type === 'life') {
-          return { type: 'life', id: item.target, config: getLifePageContent(pageConfig as LifePageConfig, locale) } as PageData;
-        }
-
-        return null;
-      })
-      .filter((item): item is PageData => item !== null);
-  } else if (aboutConfig) {
-    pagesToShow = [{
-      type: 'about',
-      id: 'about',
-      sections: processSections(aboutConfig.sections || [], locale),
-    }];
-  }
-
-  return {
-    author: localeConfig.author,
-    social: localeConfig.social,
-    features: localeConfig.features,
-    enableOnePageMode,
-    researchInterests,
-    callout,
-    pagesToShow,
-  };
-}
-
 export default function Home() {
-  const baseConfig = getConfig();
-  const runtimeI18n = getRuntimeI18nConfig(baseConfig.i18n);
-  const targetLocales = runtimeI18n.enabled ? runtimeI18n.locales : [runtimeI18n.defaultLocale];
-
-  const dataByLocale: Record<string, HomePageLocaleData> = {};
-
-  for (const locale of targetLocales) {
-    dataByLocale[locale] = loadPageDataForLocale(locale);
-  }
-
-  if (!dataByLocale[runtimeI18n.defaultLocale]) {
-    dataByLocale[runtimeI18n.defaultLocale] = loadPageDataForLocale(undefined);
-  }
-
-  return <HomePageClient dataByLocale={dataByLocale} defaultLocale={runtimeI18n.defaultLocale} />;
+  const config = getConfig();
+  const about = getPageConfig<AboutConfig>('about');
+  if (!about) throw new Error('Missing content/about.md');
+  return <HomePage data={{
+    author: config.author,
+    social: config.social,
+    visitorMap: config.features.visitor_map,
+    researchInterests: about.profile.research_interests,
+    callout: about.profile.callout,
+    sections: loadSections(about.sections),
+  }} />;
 }

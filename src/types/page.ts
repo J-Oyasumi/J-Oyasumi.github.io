@@ -1,5 +1,5 @@
 export interface BasePageConfig {
-    type: 'about' | 'publication' | 'card' | 'text' | 'life' | 'research';
+    type: 'publication' | 'card' | 'life' | 'research';
     title: string;
     description?: string;
 }
@@ -8,11 +8,6 @@ export interface PublicationPageConfig extends BasePageConfig {
     type: 'publication';
     source: string;
     research_areas?: string[];
-}
-
-export interface TextPageConfig extends BasePageConfig {
-    type: 'text';
-    source: string;
 }
 
 export interface ResearchPageConfig extends BasePageConfig {
@@ -88,16 +83,15 @@ export interface TravelPlace {
 
 export interface LifePageConfig extends BasePageConfig {
     type: 'life';
-    description_source?: string;
-    preview_note?: string;
     albums: {
         id: string;
         title: string;
         description?: string;
-        description_source?: string;
         source?: string;
         layout?: 'spread' | 'stickers';
         photos?: LifePhoto[];
         map?: { places: TravelPlace[] };
     }[];
 }
+
+export type PageConfig = PublicationPageConfig | ResearchPageConfig | CardPageConfig | LifePageConfig;

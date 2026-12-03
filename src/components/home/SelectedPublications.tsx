@@ -2,28 +2,25 @@
 
 import Link from 'next/link';
 import { Publication } from '@/types/publication';
-import { useMessages } from '@/lib/i18n/useMessages';
+import { labels } from '@/lib/labels';
 import PublicationItem from '@/components/publications/PublicationItem';
 
 interface SelectedPublicationsProps {
     publications: Publication[];
     title?: string;
-    enableOnePageMode?: boolean;
 }
 
-export default function SelectedPublications({ publications, title, enableOnePageMode = false }: SelectedPublicationsProps) {
-    const messages = useMessages();
-
+export default function SelectedPublications({ publications, title }: SelectedPublicationsProps) {
     return (
         <section className="nb-section" id="selected-publications" aria-labelledby="selected-publications-h">
-            <h2 id="selected-publications-h" className="nb-h2">{title || messages.home.selectedPublications}</h2>
-            <p className="nb-note">{messages.publications.equalContribution}</p>
+            <h2 id="selected-publications-h" className="nb-h2">{title || labels.home.selectedPublications}</h2>
+            <p className="nb-note">{labels.publications.equalContribution}</p>
             <div>
                 {publications.map((pub) => <PublicationItem key={pub.id} pub={pub} variant="selected" />)}
             </div>
             <p className="nb-pub-links" style={{ marginTop: 16 }}>
-                <Link href={enableOnePageMode ? '/#publications' : '/publications'}>
-                    <span>{messages.home.viewAll}</span>
+                <Link href="/publications">
+                    <span>{labels.home.viewAll}</span>
                 </Link>
             </p>
         </section>

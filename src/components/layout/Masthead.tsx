@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { SiteConfig } from '@/lib/config';
+import type { SiteConfig } from '@/types/site';
 import PixelAvatar from '@/components/home/PixelAvatar';
 import pixelStyles from '@/components/home/PixelAvatar.module.css';
 

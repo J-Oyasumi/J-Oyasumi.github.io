@@ -10,15 +10,11 @@
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
-    "bibtex-parse-js": "^0.0.24",
-    "clsx": "^2.1.1",
     "d3-geo": "^3.1.2",
-    "framer-motion": "^12.18.1",
     "next": "15.5.29",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-markdown": "^10.1.0",
-    "smol-toml": "^1.5.2",
     "yaml": "^2.9.1",
     "zustand": "^5.0.5"
   },

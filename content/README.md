@@ -60,7 +60,7 @@ misc:
 
 每篇论文一个文件，例如 [publications/01-colm.md](publications/01-colm.md)。
 
-- 顶部编辑标题、作者、年份、venue、链接和配图；`---` 后的正文就是 TL;DR。
+- 顶部编辑标题、作者、年份、venue、链接和配图；`---` 后的正文就是 TL;DR。标题直接写普通文字，无需 BibTeX 或 LaTeX 转义。
 - `author` 中用 `and` 分隔作者，名字后的 `*` 表示共同一作；姓名高亮自动处理。
 - `selected: true` 表示进入首页 Selected Publications，目前首页最多显示两篇。
 - `url` 是 Paper，`code` 是 Code，`website` 是 Project Page；没有链接就删除相应字段。
@@ -100,6 +100,8 @@ python3 scripts/import-wandering.py "/path/to/places.kmz"
 
 ## 怎么预览和上线
 
-开发服务器运行时，保存文字文件后刷新页面即可查看。
-当前静态预览需要在仓库根目录重新运行 `npm run build`，再刷新 [本地页面](http://127.0.0.1:3000/)。
+运行 `npm run dev` 后，保存文字文件并刷新 [本地页面](http://localhost:3000/) 即可查看。
+`npm run build` 用于检查生产构建并生成 `out/`；不要和开发服务器同时在同一目录构建，以免共用 `.next/` 产生冲突。
 推送到 `main` 后，Vercel 会自动重新构建并发布。
+
+素材来源和图片处理记录在仓库的 `docs/assets/`，不需要编辑它们来更新页面。

@@ -42,3 +42,7 @@ next-env.d.ts
 
 # wrangler
 .wrangler
+
+# local design working notes (not website content)
+/.impeccable/
+/DESIGN.md

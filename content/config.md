@@ -7,7 +7,6 @@ site:
 author:
   name: Han Jiang
   name_zh: 蒋涵
-  title: Undergraduate
   institution: Nanjing University
   avatar: /bio.jpg
 social:
@@ -18,21 +17,7 @@ social:
   linkedin: https://www.linkedin.com/in/han-jiang-73636b383/
   twitter: https://x.com/hanjiang00
 features:
-  enable_one_page_mode: false
   visitor_map: https://mapmyvisitors.com/globe.js?d=xqMBEn31IUxCWLAhELzhA-AnBjWumretyGqSFRiEk3w
-i18n:
-  enabled: false
-  locales:
-    - zh
-    - en
-  default_locale: en
-  mode: auto
-  fixed_locale: en
-  persist: true
-  switcher: true
-  labels:
-    zh: 中文
-    en: English
 navigation:
   - title: About
     type: page

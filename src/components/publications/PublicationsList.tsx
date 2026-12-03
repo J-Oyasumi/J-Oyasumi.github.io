@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Publication } from '@/types/publication';
 import { PublicationPageConfig } from '@/types/page';
-import { useMessages } from '@/lib/i18n/useMessages';
+import { labels } from '@/lib/labels';
 import { InlineMarkdown } from '@/components/ui/NotebookMarkdown';
 import PublicationItem from './PublicationItem';
 
@@ -18,7 +18,6 @@ const SEARCH_THRESHOLD = 6;
 const areaKey = (title: string) => title.toLowerCase().trim().replace(/\s+/g, '-');
 
 export default function PublicationsList({ config, publications, embedded = false }: PublicationsListProps) {
-    const messages = useMessages();
     const [query, setQuery] = useState('');
     const Title = embedded ? 'h2' : 'h1';
     const AreaTitle = embedded ? 'h3' : 'h2';
@@ -42,9 +41,9 @@ export default function PublicationsList({ config, publications, embedded = fals
             papers: filtered.filter((pub) => pub.researchArea === areaKey(title)),
         }));
         const remaining = filtered.filter((pub) => !keys.has(pub.researchArea));
-        if (remaining.length > 0) grouped.push({ key: 'other', title: messages.publications.otherResearch, papers: remaining });
+        if (remaining.length > 0) grouped.push({ key: 'other', title: labels.publications.otherResearch, papers: remaining });
         return grouped.filter((group) => group.papers.length > 0);
-    }, [config.research_areas, filtered, messages.publications.otherResearch]);
+    }, [config.research_areas, filtered]);
 
     return (
         <section className="nb-section" id="publications" aria-labelledby="publications-h">
@@ -57,15 +56,15 @@ export default function PublicationsList({ config, publications, embedded = fals
                 <input
                     type="search"
                     className="nb-search"
-                    placeholder={messages.publications.searchPlaceholder}
-                    aria-label={messages.publications.searchPlaceholder}
+                    placeholder={labels.publications.searchPlaceholder}
+                    aria-label={labels.publications.searchPlaceholder}
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                 />
             )}
 
             {filtered.length === 0 ? (
-                <p className="nb-meta">{messages.publications.noResults}</p>
+                <p className="nb-meta">{labels.publications.noResults}</p>
             ) : (
                 <div className="nb-pub-groups">
                     {groups.map((group) => {

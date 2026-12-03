@@ -1,93 +1,34 @@
 export interface Author {
   name: string;
-  isMainAuthor?: boolean;
-  affiliation?: string;
-  email?: string;
-  orcid?: string;
-  isHighlighted?: boolean;
-  isCorresponding?: boolean;
-  isCoAuthor?: boolean;
+  marker: string;
+  isHighlighted: boolean;
 }
-
-export type BibTeXInlineNode =
-  | { type: 'text'; text: string }
-  | {
-    type: 'em' | 'strong' | 'smallCaps' | 'sup' | 'sub';
-    children: BibTeXInlineNode[];
-  };
-
-export interface Publication {
-  id: string;
-  title: string;
-  titleNodes?: BibTeXInlineNode[];
-  authors: Author[];
-  abstract?: string;
-  journal?: string;
-  conference?: string;
-  volume?: string;
-  issue?: string;
-  pages?: string;
-  year: number;
-  month?: string;
-  publishedDate?: string;
-  doi?: string;
-  arxivId?: string;
-  pmid?: string;
-  url?: string;
-  code?: string;
-  website?: string;
-  pdfUrl?: string;
-  tags: string[];
-  keywords?: string[];
-  type: PublicationType;
-  status: PublicationStatus;
-  citations?: number;
-  impactFactor?: number;
-  quartile?: 'Q1' | 'Q2' | 'Q3' | 'Q4';
-  bibtex?: string;
-  venue?: string;
-  location?: string;
-  awards?: string[];
-  featured?: boolean;
-  selected?: boolean;
-  preview?: string;
-  previewVideo?: string;
-  previewRatio?: string;
-  summary?: string;
-  researchArea: ResearchArea;
-  description?: string;
-}
-
-export type PublicationType =
-  | 'journal'
-  | 'conference'
-  | 'workshop'
-  | 'book-chapter'
-  | 'book'
-  | 'thesis'
-  | 'preprint'
-  | 'patent'
-  | 'technical-report';
-
-export type PublicationStatus =
-  | 'published'
-  | 'accepted'
-  | 'under-review'
-  | 'submitted'
-  | 'in-preparation'
-  | 'draft';
 
 export type ResearchArea =
   | 'humanoid-loco-manipulation'
   | 'learning-from-human-video'
   | 'robotic-foundation-model'
-  | 'ai-healthcare'
-  | 'signal-processing'
-  | 'reliability-engineering'
-  | 'quantum-computing'
-  | 'machine-learning'
-  | 'fault-diagnosis'
-  | 'neural-networks'
-  | 'transformer-architectures'
-  | 'biomedical-engineering'
   | 'other';
+
+/** Fields consumed by the publication list and research roadmap. */
+export interface Publication {
+  id: string;
+  title: string;
+  authors: Author[];
+  year: number;
+  month?: number;
+  venue?: string;
+  journal?: string;
+  conference?: string;
+  doi?: string;
+  url?: string;
+  code?: string;
+  website?: string;
+  abstract?: string;
+  description?: string;
+  selected: boolean;
+  preview?: string;
+  previewVideo?: string;
+  previewRatio?: string;
+  researchArea: ResearchArea;
+}
