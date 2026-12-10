@@ -71,7 +71,7 @@ misc:
 
 ## Research 怎么编辑
 
-[research.md](research.md) 的 `---` 下方是一句开场介绍；顶部 `headline` 是主标题。`threads` 按研究经历顺序排列：AC-DiT → PointAction → CoLM → Heave-Ho → C2Dex。每篇的 `title` 是核心研究问题，`motivation` 用一句说明为什么做，`description` 用一句概括工作，`obstacle` 是地图下方关键词；`next_question` 用短语引出下一阶段。
+[research.md](research.md) 的 `---` 下方是一句开场介绍；顶部 `headline` 是主标题。`threads` 按研究经历顺序排列：AC-DiT → PointAction → C2Dex → CoLM → Heave-Ho。每篇的 `title` 是核心研究问题，`motivation` 用一句说明为什么做，`description` 用一句概括工作，`obstacle` 是地图下方关键词；`next_question` 用短语引出下一阶段。
 
 `papers` 填对应论文 Markdown 的 `id`，地图上的论文简称和详情链接自动读取现有 Publications 资料；点击链接会跳到对应条目。`current` 编辑地图中 Sharpa 节点的标题、图标与当前探索介绍；`vision` 编辑 Physical AGI 的长期愿景。`game` 编辑地图提示、按钮和详情栏目文字。点击地图项目、使用左右方向键或下方项目名称按钮均可切换，手机可横向滑动地图。
 

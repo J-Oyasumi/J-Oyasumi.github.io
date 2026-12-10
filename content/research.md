@@ -14,54 +14,54 @@ game:
   next_question_label: Next
 threads:
   - id: coordinate
-    title: Can robots inherit the generality of multimodal models?
-    obstacle: VLA
-    motivation: I wanted to turn the broad capabilities of pretrained multimodal models into diverse robot behaviors.
-    description: AC-DiT explores adaptive base–arm coordination for VLA-based mobile manipulation.
-    next_question: How can robot foundation models scale?
+    title: How can VLA models support mobile manipulation?
+    obstacle: VLA policies
+    motivation: The manipulation capabilities of vision-language-action (VLA) models motivated me to extend them to mobile robots.
+    description: In AC-DiT, we built an adaptive Diffusion Transformer policy with 2D and 3D visual fusion to coordinate the mobile base and arms.
+    next_question: Transfer policies across robot embodiments.
     papers:
       - chen2025acditadaptivecoordinationdiffusion
   - id: represent
-    title: What action representation lets robot foundation models scale?
-    obstacle: Scalable representations
-    motivation: I wanted a representation that helps robot foundation models make better use of existing data.
-    description: PointAction connects video prediction and robot control through transferable 3D point actions.
-    next_question: Move beyond tabletop arms.
+    title: How can action representations help policies transfer across robots?
+    obstacle: Action representations
+    motivation: Embodiment-specific action spaces limit transfer to new hardware, motivating me to study unified representations that scale with diverse datasets.
+    description: PointAction predicts future RGB frames and dynamic 3D pointmaps. A lightweight diffusion decoder maps the predicted point trajectories to robot actions.
+    next_question: Scale dexterous demonstrations using human video.
     papers:
       - tong2026pointaction
+  - id: observe
+    title: How can human video provide demonstrations for dexterous manipulation?
+    obstacle: Human video for dexterity
+    motivation: Collecting demonstrations for dexterous hands is costly, so I explored how to learn directly from human video.
+    description: C2Dex reconstructs and retargets hand-object interactions from monocular video using stable contacts, then refines the trajectories with residual RL.
+    next_question: Extend manipulation beyond tabletop workspaces.
+    papers:
+      - ren2026c2dex
   - id: control
-    title: How can humanoids manipulate beyond the tabletop?
-    obstacle: Whole-body humanoids
-    motivation: I began exploring whole-body humanoids to reach beyond the scale and workspace of tabletop arms.
-    description: CoLM generates humanoid–object motion from text with explicit object-pose and trajectory control.
-    next_question: Take on larger tasks together.
+    title: How can humanoids follow language instructions and spatial goals?
+    obstacle: Humanoid loco-manipulation
+    motivation: Since everyday spaces and tools are built for humans, I began studying how humanoids could manipulate beyond tabletop workspaces.
+    description: CoLM jointly generates humanoid and object motions from text and spatial constraints, with contact-aware retargeting and whole-body tracking for real-robot execution.
+    next_question: Coordinate multiple humanoids through a shared object.
     papers:
       - jiang2026colm
   - id: collaborate
-    title: How can humanoids tackle tasks too large for one robot?
-    obstacle: Larger tasks & teams
-    motivation: Larger, longer tasks led me to explore what teams of humanoids could accomplish together.
-    description: Heave-Ho combines decentralized control and vision-language planning for long-horizon collaboration.
-    next_question: Explore human data and finer manipulation.
+    title: How can humanoids coordinate to manipulate a shared object?
+    obstacle: Multi-humanoid coordination
+    motivation: Tasks beyond one robot's capability led me to study how multiple humanoids could coordinate through a shared object.
+    description: Heave-Ho pairs a decentralized RL controller with a VLM planner. I trained, evaluated and deployed the low-level control policies.
+    next_question: Combine humanoid whole-body control with dexterous hands.
     papers:
       - chen2026heaveho
-  - id: observe
-    title: Can human video provide scalable data for robot dexterity?
-    obstacle: Human data & dexterity
-    motivation: I wanted to explore human demonstrations as a source of experience for dexterous robot manipulation.
-    description: C2Dex reconstructs and retargets hand–object interactions from monocular human video while preserving contacts.
-    next_question: Bring humanoids and dexterity together.
-    papers:
-      - ren2026c2dex
 current:
   label: Now at Sharpa
   node_title: Sharpa Robotics
-  node_note: Humanoid + Dexterity
+  node_note: Humanoid dexterous manipulation
   logo: /logos/sharpa.png
-  description: I am currently exploring the combination of whole-body humanoid capability and dexterous manipulation at Sharpa Robotics.
+  description: At Sharpa Robotics, I am now combining humanoid whole-body control with dexterous hands for long-horizon manipulation.
 vision:
   title: Physical AGI
-  description: Robots that learn, adapt, and assist across diverse real-world tasks.
+  description: Robots with generalizable policies and reliable hardware that can adapt to everyday human environments and help people in daily life.
 ---
 
-My research has grown from using multimodal models for robot tasks to exploring scalable action representations, whole-body humanoid interaction, and learning dexterity from human data. At Sharpa Robotics, I now explore **humanoids and dexterous manipulation**. My long-term vision is **Physical AGI**: robots that learn from experience and adapt to diverse tasks in everyday life.
+My research focuses on **robot policies that generalize across tasks and embodiments**, **learning from human video** and **humanoid whole-body control**. At Sharpa Robotics, I am combining whole-body control with dexterous hands for long-horizon manipulation. My long-term goal is **Physical AGI**: robots that can adapt to everyday human environments and help people in daily life.
