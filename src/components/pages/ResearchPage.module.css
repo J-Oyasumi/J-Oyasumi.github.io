@@ -7,12 +7,28 @@
   --quest-shadow: color-mix(in srgb, var(--neutral-400) 25%, transparent);
 }
 .intro { max-width: 920px; }
-.headline { margin: 0 0 20px; font: 600 clamp(28px, 3.5vw, 40px)/1.25 var(--font-mono); letter-spacing: -.025em; }
 .prose { color: var(--neutral-700); font-size: 16px; line-height: 1.75; }
 .prose p { margin: 0; }
 .prose p + p { margin-top: 16px; }
 .prose strong { color: var(--foreground); font-weight: 600; }
 .intro .prose { font-size: 18px; }
+.landscape { max-width: 920px; margin: 48px auto 0; }
+.landscapeViewport { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.landscapeViewport:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.landscapeMap { display: block; width: 100%; min-width: 760px; height: auto; }
+.areaShape { fill: color-mix(in srgb, var(--area-tone) 12%, var(--background)); }
+.areaOutline { fill: none; stroke: color-mix(in srgb, var(--area-tone) 80%, var(--background)); stroke-width: 1.15; vector-effect: non-scaling-stroke; }
+.areaLabel { color: color-mix(in srgb, var(--area-tone) 60%, var(--foreground)); }
+.areaLabel { fill: currentColor; stroke: var(--background); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; font: 500 17px var(--font-sans); }
+.areaPaper { color: var(--foreground); cursor: pointer; outline: none; }
+.areaDot { fill: currentColor; }
+.areaHitTarget { fill: transparent; }
+.areaFocusRing { fill: var(--hl-bg); stroke: var(--hl-edge); stroke-width: 1.5; opacity: 0; }
+.areaPaper:hover .areaFocusRing, .areaPaper:focus-visible .areaFocusRing { opacity: 1; }
+.areaPaper:hover .areaPaperLabel, .areaPaper:focus-visible .areaPaperLabel { text-decoration: underline; text-underline-offset: 4px; }
+.areaPaperLabel { fill: var(--foreground); font: 500 16px var(--font-mono); }
+.areaCurrentDot { fill: var(--background); stroke: var(--foreground); stroke-width: 1.7; }
+.areaCurrentNote { fill: var(--neutral-600); font: 400 13px var(--font-sans); }
 .world { margin-top: 48px; }
 .worldHeading { text-align: center; }
 .worldHeading h2 { margin: 0; font: 600 24px/1.4 var(--font-mono); letter-spacing: -.02em; }
@@ -55,10 +71,7 @@
 .detailFooter { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-top: 18px; font-size: 14px; }
 .bridge { margin: 0; color: var(--neutral-600); }
 .bridge span { color: var(--foreground); font-weight: 500; }
-.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; margin-top: 26px; }
-.controls button { padding: 8px 0; min-height: 44px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--neutral-600); font: 500 13px/1.5 var(--font-mono); cursor: pointer; }
-.controls button[aria-pressed='true'] { color: var(--foreground); border-bottom-color: var(--hl-edge); }
-.stage:focus-visible, .details:focus-visible, .controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.stage:focus-visible, .details:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 @keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes encounter { 0%, 100% { transform: rotate(0); } 25%, 75% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
 @keyframes spark { 0% { opacity: 0; transform: scale(0); } 50% { opacity: 1; transform: scale(1.4); } 100% { opacity: 1; transform: scale(1); } }
@@ -70,7 +83,6 @@
   .details { padding: 22px 20px; }
   .questHeader { gap: 12px; }
   .questHeader h3 { font-size: 22px; }
-  .controls button { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .player, .monster { transition: none; }

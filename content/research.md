@@ -2,8 +2,53 @@
 # 按研究经历排序：title 是核心研究问题，motivation 写动机，description 一句概括工作。
 type: research
 title: Research
-headline: Toward Physical AGI.
 roadmap_title: My Research Journey
+# 领域图：标签、论文位置与当前研究说明均可在这里修改，坐标基于 1000 × 440。
+landscape:
+  title: Research Areas
+  description: Overlapping research interests. C2Dex connects human video and dexterity; Heave-Ho connects humanoid loco-manipulation and multi-robot collaboration. Solid points link to publications. The open point marks current research at Sharpa Robotics.
+  regions:
+    - id: foundation
+      label: Robot Foundation Models
+      x: 90
+      y: 70
+    - id: human-video
+      label: Learning from Human Video
+      x: 185
+      y: 434
+    - id: humanoid
+      label: Humanoid Loco-Manipulation
+      x: 553
+      y: 56
+    - id: dexterity
+      label: Dexterous Manipulation
+      x: 621
+      y: 416
+    - id: collaboration
+      label: Multi-Robot Collaboration
+      x: 748
+      y: 110
+  papers:
+    - id: chen2025acditadaptivecoordinationdiffusion
+      x: 170
+      y: 200
+    - id: tong2026pointaction
+      x: 355
+      y: 150
+    - id: ren2026c2dex
+      x: 485
+      y: 300
+    - id: jiang2026colm
+      x: 645
+      y: 165
+    - id: chen2026heaveho
+      x: 840
+      y: 188
+  current:
+    label: Sharpa Robotics
+    note: Current research
+    x: 742
+    y: 302
 game:
   map_label: Research journey toward Physical AGI
   hint: Select a project to explore
@@ -64,4 +109,4 @@ vision:
   description: Robots with generalizable policies and reliable hardware that can adapt to everyday human environments and help people in daily life.
 ---
 
-My research focuses on **robot policies that generalize across tasks and embodiments**, **learning from human video** and **humanoid whole-body control**. At Sharpa Robotics, I am combining whole-body control with dexterous hands for long-horizon manipulation. My long-term goal is **Physical AGI**: robots that can adapt to everyday human environments and help people in daily life.
+My research focuses on robot policies that generalize across tasks and embodiments, learning from human video and humanoid whole-body control. My long-term goal is **Physical AGI**: robots that can adapt to everyday human environments and help people in daily life.

@@ -71,9 +71,11 @@ misc:
 
 ## Research 怎么编辑
 
-[research.md](research.md) 的 `---` 下方是一句开场介绍；顶部 `headline` 是主标题。`threads` 按研究经历顺序排列：AC-DiT → PointAction → C2Dex → CoLM → Heave-Ho。每篇的 `title` 是核心研究问题，`motivation` 用一句说明为什么做，`description` 用一句概括工作，`obstacle` 是地图下方关键词；`next_question` 用短语引出下一阶段。
+`research.md` 的 `landscape` 是页面最下方的领域图：`regions` 编辑领域名称及标签位置；`papers` 填论文 `id` 与点的位置，论文简称和链接自动读取 Publications。`current` 编辑空心点的文字与位置。坐标基于 1000 × 440；区域轮廓和配色在 `ResearchLandscape.tsx` 中定义。区域重叠表示研究兴趣交集，位置、面积和距离不表示定量关系或时间顺序。手机可横向滑动领域图。
 
-`papers` 填对应论文 Markdown 的 `id`，地图上的论文简称和详情链接自动读取现有 Publications 资料；点击链接会跳到对应条目。`current` 编辑地图中 Sharpa 节点的标题、图标与当前探索介绍；`vision` 编辑 Physical AGI 的长期愿景。`game` 编辑地图提示、按钮和详情栏目文字。点击地图项目、使用左右方向键或下方项目名称按钮均可切换，手机可横向滑动地图。
+[research.md](research.md) 的 `---` 下方是页面开场介绍；`roadmap_title` 是路线图的居中标题。`threads` 按研究经历顺序排列：AC-DiT → PointAction → C2Dex → CoLM → Heave-Ho。每篇的 `title` 是核心研究问题，`motivation` 用一句说明为什么做，`description` 用一句概括工作，`obstacle` 是地图下方关键词；`next_question` 用短语引出下一阶段。
+
+`papers` 填对应论文 Markdown 的 `id`，地图上的论文简称和详情链接自动读取现有 Publications 资料；点击链接会跳到对应条目。`current` 编辑地图中 Sharpa 节点的标题、图标与当前探索介绍；`vision` 编辑 Physical AGI 的长期愿景。`game` 编辑地图提示、按钮和详情栏目文字。点击地图项目或使用左右方向键均可切换，手机可横向滑动地图。
 
 地图展示研究兴趣的演变，不表示各论文之间存在直接方法依赖；Physical AGI 是长期目标。
 

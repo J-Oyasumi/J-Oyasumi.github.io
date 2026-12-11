@@ -41,6 +41,9 @@ export default async function DynamicPage({ params }: PageProps) {
           if (!knownIds.has(id)) throw new Error(`Unknown Research publication: ${id}`);
         }
       }
+      for (const paper of config.landscape?.papers ?? []) {
+        if (!knownIds.has(paper.id)) throw new Error(`Unknown Research landscape publication: ${paper.id}`);
+      }
       page = <ResearchPage config={config} publications={publications} />;
       break;
     }

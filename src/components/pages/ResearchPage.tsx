@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } f
 import Link from 'next/link';
 import Image from 'next/image';
 import PixelAvatar from '@/components/home/PixelAvatar';
+import ResearchLandscape from './ResearchLandscape';
 import { NotebookMarkdown } from '@/components/ui/NotebookMarkdown';
 import type { ResearchPageConfig } from '@/types/page';
 import type { Publication } from '@/types/publication';
@@ -84,7 +85,7 @@ export default function ResearchPage({ config, publications }: {
   return (
     <article className={styles.research} aria-labelledby="research-title">
       <header className={styles.intro}>
-        <h1 id="research-title" className={styles.headline}>{config.headline}</h1>
+        <h1 id="research-title" className="sr-only">{config.title}</h1>
         {config.description && <div className={styles.prose}><NotebookMarkdown>{config.description}</NotebookMarkdown></div>}
       </header>
 
@@ -164,13 +165,9 @@ export default function ResearchPage({ config, publications }: {
             </>
           )}
         </section>
-        <nav className={styles.controls} aria-label={config.game.map_label}>
-          {config.threads.map((direction, index) => <button key={direction.id} type="button" aria-pressed={active === index} onClick={() => choose(index)}>{direction.papers.map((id) => papersById.get(id)?.title.split(':')[0]).join(' / ')}</button>)}
-          <button type="button" aria-pressed={isCurrent} onClick={() => choose(count)}>{config.current.label}</button>
-          <button type="button" aria-pressed={isGoal} onClick={() => choose(count + 1)}>{config.vision.title}</button>
-        </nav>
       </section>
 
+      {config.landscape && <ResearchLandscape config={config.landscape} publications={publications} />}
     </article>
   );
 }

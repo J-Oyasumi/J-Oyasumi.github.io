@@ -12,8 +12,19 @@ export interface PublicationPageConfig extends BasePageConfig {
 
 export interface ResearchPageConfig extends BasePageConfig {
     type: 'research';
-    headline: string;
     roadmap_title: string;
+    landscape?: {
+        title: string;
+        description: string;
+        regions: {
+            id: 'foundation' | 'human-video' | 'humanoid' | 'dexterity' | 'collaboration';
+            label: string;
+            x: number;
+            y: number;
+        }[];
+        papers: { id: string; x: number; y: number }[];
+        current: { label: string; note: string; x: number; y: number };
+    };
     game: {
         map_label: string;
         hint: string;
