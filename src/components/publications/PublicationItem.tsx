@@ -16,7 +16,7 @@ export default function PublicationItem({ pub, variant = 'full', headingLevel = 
     const venue = pub.venue || pub.journal || pub.conference;
     const citationVenue = venue && pub.year && venue.includes(String(pub.year))
         ? venue
-        : [venue, pub.year].filter(Boolean).join(', ');
+        : [venue, pub.year].filter(Boolean).join(' ');
 
     const links = [
         pub.url && { label: labels.publications.paper, href: pub.url },
