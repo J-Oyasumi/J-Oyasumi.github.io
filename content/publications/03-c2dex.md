@@ -7,7 +7,7 @@ research_area: learning-from-human-video
 title: "C2Dex: Contact-Consistent Reconstruction and Retargeting for Dexterous Manipulation from Monocular Video"
 author: Jie Ren* and Zhehao Jiang* and Yinhong Yang* and Haorui Jia and Han Jiang and Ben Li and Yao Yao and Cheng Lin and Qiu Shen and Zhenshan Bing and Xiao-Xiao Long and Xun Cao
 year: 2026
-venue: arXiv preprint
+venue: RA-L
 eprint: "2608.07045"
 archivePrefix: arXiv
 primaryClass: cs.RO
