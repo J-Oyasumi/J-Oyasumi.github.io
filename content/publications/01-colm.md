@@ -6,8 +6,8 @@ selected: true
 research_area: humanoid-loco-manipulation
 title: "CoLM: Controllable Text-Driven Humanoid Locomanipulation Generation"
 author: Han Jiang* and Siheng Zhao* and Ting-Hsuan Chen and Yue Wang
-year: 2026
-venue: arXiv preprint
+year: 2027
+venue: ICLR
 preview: CoLM.jpg
 preview_video: CoLM-preview.mp4
 preview_ratio: 560 / 240

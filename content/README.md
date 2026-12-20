@@ -12,7 +12,7 @@
 | 经历、角色、日期、导师、机构图标 | [experience.md](experience.md) |
 | Misc | [misc.md](misc.md) |
 | Awards | [awards.md](awards.md) |
-| News（目前未显示） | [news.md](news.md) |
+| 首页 News（Education 上方） | [news.md](news.md) |
 | Publications 页说明、研究领域顺序 | [publications.md](publications.md) |
 | 每篇论文的标题、作者、链接、配图、TL;DR | [publications/](publications/) 中对应的 `.md` |
 | Cooking 介绍、标题、照片、图注 | [life/cooking.md](life/cooking.md) |

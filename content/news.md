@@ -1,10 +1,8 @@
 ---
-# 目前首页未显示 News；可在 about.md 的 sections 中加入。
+# 首页 News，按这里的顺序显示；新消息放最上面。日期写 YYYY-MM，content 支持 Markdown。
 news:
-  - date: 2025-09
-    content: AC-DiT was accepted by NeurIPS 2025 🎉
-  - date: 2025-06
-    content: I received the Alishan Scholarship of Nanjing University
-  - date: 2024-09
-    content: I was awarded the Duxia Scholarship of Nanjing University
+  - date: 2026-12
+    content: CoLM has been accepted to **ICLR 2027**!
+  - date: 2026-12
+    content: C2Dex has been accepted to **RA-L 2026**!
 ---

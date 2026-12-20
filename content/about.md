@@ -13,6 +13,10 @@ sections:
     type: markdown
     source: bio.md
     title: About
+  - id: news
+    type: list
+    title: News
+    source: news.md
   - id: education
     type: education
     title: Education
