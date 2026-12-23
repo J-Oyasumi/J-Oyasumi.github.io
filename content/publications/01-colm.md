@@ -12,6 +12,7 @@ preview: CoLM.jpg
 preview_video: CoLM-preview.mp4
 preview_ratio: 560 / 240
 url: https://arxiv.org/abs/2612.35354
+code: https://github.com/CoLM-Humanoid/CoLM
 website: https://anonymous.4open.science/w/CoLM-website/
 ---
 
